@@ -20,7 +20,7 @@ export default {
             },
             backgroundImage: {
                 "hero-glow":
-                    "radial-gradient(circle at 50% 40%, rgba(180, 255, 210, 0.46) 0%, rgba(134, 239, 172, 0.3) 14%, rgba(34, 197, 94, 0.18) 30%, rgba(34, 197, 94, 0.08) 48%, rgba(34, 197, 94, 0.03) 64%, transparent 82%)",
+                    "radial-gradient(circle at 50% 40%, rgba(180, 255, 210, 0.34) 0%, rgba(134, 239, 172, 0.22) 14%, rgba(34, 197, 94, 0.13) 30%, rgba(34, 197, 94, 0.06) 48%, rgba(34, 197, 94, 0.02) 64%, transparent 82%)",
                 "name-gradient":
                     "linear-gradient(100deg, #0F5A35 0%, #1A8A50 28%, #5FE39A 60%, #EFFFF7 100%)",
                 "card-gradient":

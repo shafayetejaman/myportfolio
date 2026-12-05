@@ -3,7 +3,9 @@ export const education = {
         title: "B.Sc. in Computer Science and Engineering",
         institution: "First Capital University of Bangladesh, Chuadanga",
         period: "7th semester of 8",
-        detail: "CGPA 3.52 out of 4.00 through the 6th semester.",
+        cgpa: "3.52",
+        cgpaScale: "4.00",
+        cgpaNote: "through the 6th semester",
     },
     learning: {
         title: "Courses & community",

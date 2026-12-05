@@ -355,7 +355,7 @@ export default function ResumePreview({ url, downloadName, onClose }) {
                 }
             }}
         >
-            <div className="flex h-[90dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-border/70 bg-background shadow-[0_0_60px_rgba(34,197,94,0.2)] sm:h-[88vh] sm:rounded-3xl">
+            <div className="flex h-[90dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-primary/45 bg-background shadow-[0_0_0_1px_rgba(34,197,94,0.28),0_0_80px_rgba(34,197,94,0.42),0_0_160px_rgba(34,197,94,0.18)] sm:h-[88vh] sm:rounded-3xl">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 bg-surface/30 px-4 py-3 sm:px-6">
                     <div>
                         <p className="font-display text-lg font-semibold text-natural">
@@ -367,6 +367,7 @@ export default function ResumePreview({ url, downloadName, onClose }) {
                         <a
                             href={url}
                             download={downloadName}
+                            onClick={onClose}
                             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-primary/55 bg-primary-alt/[0.16] px-5 py-2.5 text-sm font-semibold text-primary-alt backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-primary/70 hover:bg-primary-alt/[0.24]"
                         >
                             <Download size={16} aria-hidden="true" />
