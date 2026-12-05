@@ -1,3 +1,4 @@
+import { useState } from "react"
 import Navbar from "../component/Navbar"
 import Hero from "../component/Hero"
 import Stats from "../component/Stats"
@@ -10,6 +11,8 @@ import Footer from "../component/Footer"
 import ScrollIndicator from "../component/ScrollIndicator"
 
 export default function Home() {
+    const [coreAlert, setCoreAlert] = useState(false)
+
     return (
         <div className="min-h-screen bg-background">
             <a
@@ -19,12 +22,12 @@ export default function Home() {
                 Skip to content
             </a>
 
-            <Navbar />
+            <Navbar alert={coreAlert} />
             <ScrollIndicator />
 
             <main id="main-content">
-                <Hero />
-                <Stats />
+                <Hero coreAlert={coreAlert} onAlertChange={setCoreAlert} />
+                <Stats alert={coreAlert} />
                 <Experience />
                 <Projects />
                 <Skills />

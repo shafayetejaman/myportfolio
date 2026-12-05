@@ -4,7 +4,7 @@ import { navigation } from "../data/navigation"
 import { profile } from "../data/profile"
 import ProfileLinks from "./ProfileLinks"
 
-export default function Navbar() {
+export default function Navbar({ alert = false }) {
     const [open, setOpen] = useState(false)
     const [scrolled, setScrolled] = useState(false)
 
@@ -27,12 +27,19 @@ export default function Navbar() {
     }, [])
 
     const isSolid = scrolled || open
+    // Only tint the navbar while it sits over the hero at the very top.
+    // Once scrolled down, keep the normal dark navbar.
+    const themed = alert && !scrolled
 
     return (
         <header
             className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+                themed ? "hero-alert navbar-alert" : ""
+            } ${
                 isSolid
-                    ? "border-b border-border/50 bg-black/95 backdrop-blur-sm"
+                    ? `border-b border-border/50 backdrop-blur-sm ${
+                          themed ? "navbar-solid" : "bg-black/95"
+                      }`
                     : "border-b border-transparent bg-transparent"
             }`}
         >
@@ -113,7 +120,7 @@ export default function Navbar() {
 
             <div
                 id="mobile-navigation"
-                className={`${open ? "block" : "hidden"} border-t border-border/50 bg-background/95 md:hidden`}
+                className={`navbar-menu ${open ? "block" : "hidden"} border-t border-border/50 md:hidden`}
             >
                 <div className="mx-auto w-full max-w-6xl px-5 py-4 sm:px-8">
                     <ul className="flex flex-col gap-1">

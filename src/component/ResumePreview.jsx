@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { createPortal } from "react-dom"
 import {
     Download,
     Loader2,
@@ -341,7 +342,7 @@ export default function ResumePreview({ url, downloadName, onClose }) {
     const zoomLabel = `${Math.round(zoom * 100)}%`
     const isReady = status === "ready" && pdf && layoutScale > 0
 
-    return (
+    return createPortal(
         <div
             className="fixed inset-0 z-[70] flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-4"
             role="dialog"
@@ -484,6 +485,7 @@ export default function ResumePreview({ url, downloadName, onClose }) {
                     )}
                 </div>
             </div>
-        </div>
+        </div>,
+        document.body
     )
 }

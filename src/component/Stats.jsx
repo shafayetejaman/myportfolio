@@ -3,22 +3,28 @@ import { problemSolvingProfiles, stats } from "../data/stats"
 import CountUp from "./ui/CountUp"
 import Reveal from "./ui/Reveal"
 
-export default function Stats() {
+// Cards rise one after another, left to right.
+const CARD_STAGGER = 140
+
+export default function Stats({ alert = false }) {
     return (
-        <section aria-label="Career highlights" className="pb-4 sm:pb-6">
+        <section
+            aria-label="Career highlights"
+            className={`pb-4 sm:pb-6 ${alert ? "hero-alert" : ""}`}
+        >
             <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
                 <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
                     {stats.map((stat, index) => (
                         <Reveal
                             key={stat.label}
                             as="article"
-                            delay={index * 80}
-                            className="rounded-2xl border border-border/70 bg-card-gradient p-4 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_0_36px_rgba(34,197,94,0.28)] sm:p-5"
+                            delay={index * CARD_STAGGER}
+                            className="reveal-up stat-card rounded-2xl border border-border/70 bg-card-gradient p-4 hover:-translate-y-1.5 hover:border-primary/50 sm:p-5"
                         >
                             <p className="font-display text-3xl font-semibold tracking-tight text-natural tabular-nums sm:text-4xl">
                                 <CountUp
                                     value={stat.value}
-                                    delay={index * 80}
+                                    delay={index * CARD_STAGGER}
                                 />
                             </p>
                             <p className="mt-2 text-sm font-medium text-subtitle">
@@ -32,7 +38,7 @@ export default function Stats() {
                 </div>
 
                 <Reveal
-                    delay={160}
+                    delay={stats.length * CARD_STAGGER}
                     className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border border-border/50 bg-surface/20 px-4 py-3 sm:px-5"
                 >
                     <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">

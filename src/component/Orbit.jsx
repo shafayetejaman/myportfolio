@@ -8,15 +8,24 @@ const CORE_BRAIN_HOLD = 5200
 const CORE_FLICKER_MS = 620
 const CORE_TERMINATOR_HOLD = 3000
 
-export default function Orbit({ active = false, onComplete }) {
+export default function Orbit({ active = false, onComplete, onCoreModeChange }) {
     const totalItems = orbit.rings.reduce((n, ring) => n + ring.items.length, 0)
     const doneRef = useRef(false)
     const onCompleteRef = useRef(onComplete)
+    const onCoreModeChangeRef = useRef(onCoreModeChange)
     const [coreMode, setCoreMode] = useState("brain")
 
     useEffect(() => {
         onCompleteRef.current = onComplete
     }, [onComplete])
+
+    useEffect(() => {
+        onCoreModeChangeRef.current = onCoreModeChange
+    }, [onCoreModeChange])
+
+    useEffect(() => {
+        onCoreModeChangeRef.current?.(coreMode)
+    }, [coreMode])
 
     // Cycle the core mark: brain -> quick flicker -> Terminator for 3s -> brain.
     useEffect(() => {
@@ -131,7 +140,7 @@ export default function Orbit({ active = false, onComplete }) {
                                         <div className="orbit-counter">
                                             <div className="orbit-billboard">
                                                 <span
-                                                    className="orbit-badge shadow-[0_0_18px_rgba(34,197,94,0.22)]"
+                                                    className="orbit-badge"
                                                     style={{
                                                         "--enter-delay": `${delay}ms`,
                                                     }}

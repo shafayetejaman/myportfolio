@@ -4,13 +4,13 @@ export default {
     theme: {
         extend: {
             colors: {
-                primary: "#22C55E",
-                "primary-alt": "#86EFAC",
+                primary: "rgb(var(--color-primary) / <alpha-value>)",
+                "primary-alt": "rgb(var(--color-primary-alt) / <alpha-value>)",
                 background: "#000000",
-                surface: "#0F2A1D",
-                "surface-alt": "#1B4D34",
-                secondary: "#1B4D34",
-                border: "#1B4D34",
+                surface: "rgb(var(--color-surface) / <alpha-value>)",
+                "surface-alt": "rgb(var(--color-surface-alt) / <alpha-value>)",
+                secondary: "rgb(var(--color-secondary) / <alpha-value>)",
+                border: "rgb(var(--color-border) / <alpha-value>)",
                 natural: "#FFFFFF",
                 subtitle: "#A3ACA7",
             },
@@ -20,18 +20,18 @@ export default {
             },
             backgroundImage: {
                 "hero-glow":
-                    "radial-gradient(circle at 50% 40%, rgba(180, 255, 210, 0.34) 0%, rgba(134, 239, 172, 0.22) 14%, rgba(34, 197, 94, 0.13) 30%, rgba(34, 197, 94, 0.06) 48%, rgba(34, 197, 94, 0.02) 64%, transparent 82%)",
+                    "radial-gradient(circle at 50% 40%, rgb(var(--glow-1) / 0.34) 0%, rgb(var(--glow-2) / 0.22) 14%, rgb(var(--glow-3) / 0.13) 30%, rgb(var(--glow-3) / 0.06) 48%, rgb(var(--glow-3) / 0.02) 64%, transparent 82%)",
                 "name-gradient":
-                    "linear-gradient(100deg, #0F5A35 0%, #1A8A50 28%, #5FE39A 60%, #EFFFF7 100%)",
+                    "linear-gradient(100deg, rgb(var(--name-1)) 0%, rgb(var(--name-2)) 28%, rgb(var(--name-3)) 60%, rgb(var(--name-4)) 100%)",
                 "card-gradient":
-                    "linear-gradient(145deg, rgba(40, 110, 72, 0.72) 0%, rgba(16, 52, 35, 0.92) 42%, rgba(6, 20, 14, 0.98) 100%)",
+                    "linear-gradient(145deg, rgb(var(--card-1) / 0.7) 0%, rgb(var(--card-2) / 0.85) 42%, rgb(var(--card-3) / 0.97) 100%)",
                 "contact-gradient":
                     "linear-gradient(120deg, #1F6A45 0%, #123D29 32%, #000000 100%)",
             },
             boxShadow: {
-                glow: "0 0 90px rgba(34, 197, 94, 0.3)",
-                "glow-sm": "0 0 28px rgba(34, 197, 94, 0.38)",
-                sphere: "0 0 60px rgba(34, 197, 94, 0.7), 0 0 120px rgba(34, 197, 94, 0.28), inset -8px -10px 20px rgba(0, 0, 0, 0.35)",
+                glow: "0 0 90px rgb(var(--color-primary) / 0.3)",
+                "glow-sm": "0 0 28px rgb(var(--color-primary) / 0.38)",
+                sphere: "0 0 60px rgb(var(--color-primary) / 0.7), 0 0 120px rgb(var(--color-primary) / 0.28), inset -8px -10px 20px rgba(0, 0, 0, 0.35)",
             },
         },
     },

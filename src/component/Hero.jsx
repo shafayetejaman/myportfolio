@@ -13,8 +13,10 @@ const RESUME_DOWNLOAD_NAME = "A.M-Shafayet-E-Jaman-Resume.pdf"
 const RESUME_LABEL = "Preview resume"
 // Left reveal duration (700ms) + last delay (220ms) + small buffer
 const ORBIT_START_DELAY = 1000
+// Pause after the globe finishes spinning before the resume button appears.
+const RESUME_BTN_DELAY = 3000
 
-export default function Hero() {
+export default function Hero({ coreAlert = false, onAlertChange }) {
     const [resumeOpen, setResumeOpen] = useState(false)
     const [orbitReady, setOrbitReady] = useState(false)
     const [resumeBtnReady, setResumeBtnReady] = useState(false)
@@ -69,14 +71,14 @@ export default function Hero() {
             typewriterTimerRef.current = setTimeout(() => {
                 setTypewriterReady(true)
             }, 550)
-        }, 900)
+        }, RESUME_BTN_DELAY)
     }
 
     return (
         <section
             id="about"
             aria-labelledby="about-title"
-            className="relative scroll-mt-24 overflow-hidden pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-36"
+            className={`hero-section relative scroll-mt-24 overflow-hidden pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-36 ${coreAlert ? "hero-alert" : ""}`}
         >
             <div
                 aria-hidden="true"
@@ -156,7 +158,13 @@ export default function Hero() {
                 </Reveal>
 
                 <div className="min-w-0 flex w-full justify-center overflow-x-clip lg:justify-end">
-                    <Orbit active={orbitReady} onComplete={handleOrbitComplete} />
+                    <Orbit
+                        active={orbitReady}
+                        onComplete={handleOrbitComplete}
+                        onCoreModeChange={(mode) =>
+                            onAlertChange?.(mode === "terminator")
+                        }
+                    />
                 </div>
             </div>
 

@@ -9,6 +9,9 @@ const sections = [
     { id: "contact", label: "Contact" },
 ]
 
+// Wait until the user has scrolled a bit before showing the dot navigation.
+const SHOW_AFTER_SCROLL = 320
+
 export default function ScrollIndicator() {
     const [activeId, setActiveId] = useState("about")
     const [visible, setVisible] = useState(false)
@@ -16,7 +19,7 @@ export default function ScrollIndicator() {
 
     useEffect(() => {
         const onScroll = () => {
-            setVisible(window.scrollY > 120)
+            setVisible(window.scrollY > SHOW_AFTER_SCROLL)
             const doc = document.documentElement
             const max = doc.scrollHeight - window.innerHeight
             setProgress(max > 0 ? Math.min((window.scrollY / max) * 100, 100) : 0)
