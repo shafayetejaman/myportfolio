@@ -47,7 +47,7 @@ export default function Contact() {
                             <Button
                                 href={`mailto:${profile.email}`}
                                 variant="outline"
-                                className="w-full sm:w-auto !bg-primary-alt/[0.16] backdrop-blur-md !border-primary/55 text-primary-alt shadow-[inset_0_1px_0_rgba(134,239,172,0.35),0_0_24px_rgba(34,197,94,0.12)]"
+                                className="w-full sm:w-auto !bg-primary-alt/[0.16] backdrop-blur-md !border-primary/55 text-primary-alt"
                             >
                                 <Mail size={18} aria-hidden="true" />
                                 {profile.email}
@@ -56,7 +56,7 @@ export default function Contact() {
                                 href={profile.whatsapp}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex min-h-11 w-fit items-center gap-2 rounded-full border border-border/70 bg-background/30 px-4 py-2 text-sm font-medium text-subtitle transition duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-surface/50 hover:text-primary-alt hover:shadow-glow-sm sm:ml-auto"
+                                className="flex min-h-11 w-fit items-center gap-2 rounded-full border border-border/70 bg-background/30 px-4 py-2 text-sm font-medium text-subtitle transition duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-surface/50 hover:text-primary-alt sm:ml-auto"
                                 aria-label={`Chat on WhatsApp: ${profile.phoneDisplay}`}
                             >
                                 <WhatsAppIcon />

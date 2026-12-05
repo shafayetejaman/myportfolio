@@ -4,7 +4,7 @@ const variants = {
     primary:
         "bg-gradient-to-r from-primary to-primary-alt text-background shadow-glow-sm hover:-translate-y-1 hover:shadow-glow hover:brightness-110",
     outline:
-        "border border-border bg-background/40 text-natural hover:-translate-y-1 hover:border-primary/60 hover:bg-surface/50 hover:text-primary-alt hover:shadow-glow-sm",
+        "border border-border bg-background/40 text-natural hover:-translate-y-1 hover:border-primary/60 hover:bg-surface/50 hover:text-primary-alt",
 }
 
 export default function Button({

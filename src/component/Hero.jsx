@@ -110,7 +110,7 @@ export default function Hero() {
                         <Button
                             href="#projects"
                             variant="outline"
-                            className="!bg-primary-alt/[0.16] backdrop-blur-md !border-primary/55 text-primary-alt shadow-[inset_0_1px_0_rgba(134,239,172,0.35),0_0_24px_rgba(34,197,94,0.12)]"
+                            className="!bg-primary-alt/[0.16] backdrop-blur-md !border-primary/55 text-primary-alt"
                         >
                             View my projects
                             <ArrowRight size={18} aria-hidden="true" />
