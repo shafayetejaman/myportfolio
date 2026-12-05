@@ -11,7 +11,7 @@ import {
 } from "../component/TechIcons.jsx"
 
 export const orbit = {
-    label: "Technology icons orbiting an AI brain: React, Node.js, Django, Laravel, Express, Qt, Mongoose, Bootstrap and Tailwind CSS.",
+    label: "Technology icons orbiting an AI core: React, Node.js, Django, Laravel, Express, Qt, Mongoose, Bootstrap and Tailwind CSS.",
     rings: [
         {
             name: "inner",

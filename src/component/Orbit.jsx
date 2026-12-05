@@ -1,16 +1,59 @@
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { orbit } from "../data/orbit"
 import AiBrainIcon from "./AiBrainIcon"
+import TerminatorIcon from "./TerminatorIcon"
+
+const CORE_INITIAL_DELAY = 4200
+const CORE_BRAIN_HOLD = 5200
+const CORE_FLICKER_MS = 620
+const CORE_TERMINATOR_HOLD = 3000
 
 export default function Orbit({ active = false, onComplete }) {
-    let itemIndex = 0
     const totalItems = orbit.rings.reduce((n, ring) => n + ring.items.length, 0)
     const doneRef = useRef(false)
     const onCompleteRef = useRef(onComplete)
+    const [coreMode, setCoreMode] = useState("brain")
 
     useEffect(() => {
         onCompleteRef.current = onComplete
     }, [onComplete])
+
+    // Cycle the core mark: brain -> quick flicker -> Terminator for 3s -> brain.
+    useEffect(() => {
+        if (!active) return
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+
+        let cancelled = false
+        let timer
+
+        const schedule = (delay, next) => {
+            timer = window.setTimeout(() => {
+                if (!cancelled) next()
+            }, delay)
+        }
+
+        const showBrain = () => {
+            setCoreMode("brain")
+            schedule(CORE_BRAIN_HOLD, flickToTerminator)
+        }
+
+        const flickToTerminator = () => {
+            setCoreMode("flicker")
+            schedule(CORE_FLICKER_MS, showTerminator)
+        }
+
+        const showTerminator = () => {
+            setCoreMode("terminator")
+            schedule(CORE_TERMINATOR_HOLD, showBrain)
+        }
+
+        schedule(CORE_INITIAL_DELAY, flickToTerminator)
+
+        return () => {
+            cancelled = true
+            window.clearTimeout(timer)
+        }
+    }, [active])
 
     useEffect(() => {
         if (!active || doneRef.current) return
@@ -39,6 +82,9 @@ export default function Orbit({ active = false, onComplete }) {
 
             {orbit.rings.map((ring, ringIndex) => {
                 const ringDelay = 900 + ringIndex * 520
+                const ringStartIndex = orbit.rings
+                    .slice(0, ringIndex)
+                    .reduce((n, previous) => n + previous.items.length, 0)
 
                 return (
                     <div
@@ -64,8 +110,8 @@ export default function Orbit({ active = false, onComplete }) {
                             const Icon = item.Icon
                             const start =
                                 ring.offset + (360 / ring.items.length) * index
-                            const delay = 1000 + itemIndex * 180
-                            itemIndex += 1
+                            const delay =
+                                1000 + (ringStartIndex + index) * 180
 
                             return (
                                 <div
@@ -92,7 +138,9 @@ export default function Orbit({ active = false, onComplete }) {
                                                     onAnimationEnd={(event) =>
                                                         handleBadgeAnimationEnd(
                                                             event,
-                                                            itemIndex === totalItems
+                                                            ringStartIndex +
+                                                                index ===
+                                                                totalItems - 1
                                                         )
                                                     }
                                                 >
@@ -108,8 +156,12 @@ export default function Orbit({ active = false, onComplete }) {
                 )
             })}
 
-            <div aria-hidden="true" className="orbit-core">
-                <AiBrainIcon className="orbit-core-icon" />
+            <div
+                aria-hidden="true"
+                className={`orbit-core ${coreMode === "brain" ? "" : `is-${coreMode}`}`}
+            >
+                <AiBrainIcon className="orbit-core-icon orbit-core-icon-brain" />
+                <TerminatorIcon className="orbit-core-icon orbit-core-icon-terminator" />
             </div>
         </div>
     )

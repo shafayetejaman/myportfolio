@@ -122,3 +122,6 @@ The orbit transforms and keyframes live in `src/index.css` under
 - The site intentionally has no analytics, forms, API calls or environment
   variables, so it can be hosted as static files from `dist/`.
 - Brand icon paths are from [Simple Icons](https://simpleicons.org/) (CC0 1.0).
+- The core's alternate Terminator-style icon is "Android mask" by
+  [Lorc](https://lorcblog.blogspot.com/) from [Game Icons](https://game-icons.net/)
+  (CC BY 3.0).

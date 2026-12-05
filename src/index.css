@@ -174,12 +174,58 @@
         opacity: 0;
         filter: blur(6px);
         will-change: transform, opacity, filter;
+        transition:
+            border-color 300ms ease,
+            box-shadow 300ms ease;
+    }
+
+    .orbit-core.is-terminator {
+        border-color: rgba(134, 239, 172, 0.7);
+        box-shadow:
+            0 0 38px rgba(34, 197, 94, 0.62),
+            0 0 96px rgba(34, 197, 94, 0.28),
+            inset 0 0 24px rgba(34, 197, 94, 0.2);
     }
 
     .orbit-core-icon {
+        position: absolute;
+        left: 50%;
+        top: 50%;
         width: 48px;
         height: 48px;
+        transform: translate(-50%, -50%);
         filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.65));
+        transition:
+            opacity 180ms ease,
+            transform 180ms ease;
+        will-change: opacity, transform;
+    }
+
+    .orbit-core-icon-terminator {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.7) rotate(-8deg);
+    }
+
+    .orbit-core.is-terminator .orbit-core-icon-brain {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.7) rotate(8deg);
+    }
+
+    .orbit-core.is-terminator .orbit-core-icon-terminator {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+
+    .orbit-core.is-flicker .orbit-core-icon {
+        transition: none;
+    }
+
+    .orbit-core.is-flicker .orbit-core-icon-brain {
+        animation: orbit-core-flicker-out 620ms steps(1, end) forwards;
+    }
+
+    .orbit-core.is-flicker .orbit-core-icon-terminator {
+        animation: orbit-core-flicker-in 620ms steps(1, end) forwards;
     }
 
     .orbit-scene.is-active .orbit-core {
@@ -243,7 +289,71 @@
         }
     }
 
+    @keyframes orbit-core-flicker-out {
+        0% {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        15% {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.92) rotate(3deg);
+        }
+        30% {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.06) rotate(-2deg);
+        }
+        45% {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.94) rotate(3deg);
+        }
+        60% {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.03) rotate(-1deg);
+        }
+        75% {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.9) rotate(4deg);
+        }
+        100% {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.7) rotate(8deg);
+        }
+    }
+
+    @keyframes orbit-core-flicker-in {
+        0% {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.7) rotate(-8deg);
+        }
+        15% {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.06) rotate(-2deg);
+        }
+        30% {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.9) rotate(3deg);
+        }
+        45% {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.04) rotate(-2deg);
+        }
+        60% {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.92) rotate(2deg);
+        }
+        75% {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.08) rotate(-1deg);
+        }
+        100% {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        }
+    }
+
     @keyframes orbit-glow-in {
+
+
         from {
             opacity: 0;
             transform: translate(-50%, -50%) scale(0.7);
@@ -462,6 +572,11 @@
 
     .orbit-core {
         transform: translate(-50%, -50%);
+    }
+
+    .orbit-core-icon {
+        animation: none;
+        transition: none;
     }
 
     .orbit-path {
