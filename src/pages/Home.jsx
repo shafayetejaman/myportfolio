@@ -7,6 +7,7 @@ import Skills from "../component/Skills"
 import Education from "../component/Education"
 import Contact from "../component/Contact"
 import Footer from "../component/Footer"
+import ScrollIndicator from "../component/ScrollIndicator"
 
 export default function Home() {
     return (
@@ -19,6 +20,7 @@ export default function Home() {
             </a>
 
             <Navbar />
+            <ScrollIndicator />
 
             <main id="main-content">
                 <Hero />

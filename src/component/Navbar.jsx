@@ -32,22 +32,41 @@ export default function Navbar() {
         <header
             className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
                 isSolid
-                    ? "border-b border-border/50 bg-black"
+                    ? "border-b border-border/50 bg-black/95 backdrop-blur-sm"
                     : "border-b border-transparent bg-transparent"
             }`}
         >
             <nav
                 aria-label="Main navigation"
-                className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8"
+                className="relative mx-auto flex h-16 w-full max-w-6xl items-center px-5 sm:px-8"
             >
                 <a
                     href="#about"
-                    className="flex min-h-11 items-center font-display text-lg font-semibold tracking-tight text-natural transition hover:text-primary-alt"
+                    aria-label={`${profile.name} — About`}
+                    className={`group flex min-h-11 shrink-0 items-center transition-all duration-500 ease-out ${
+                        scrolled && !open
+                            ? "max-w-[180px] opacity-100 md:pointer-events-none md:max-w-0 md:-translate-x-8 md:opacity-0"
+                            : "max-w-[180px] translate-x-0 opacity-100"
+                    }`}
                 >
-                    {profile.firstName}
+                    <span className="relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-surface/50 ring-1 ring-border/70 transition duration-300 group-hover:bg-surface/80 group-hover:shadow-glow-sm group-hover:ring-primary/50">
+                        <span
+                            aria-hidden="true"
+                            className="monogram-ring absolute inset-0 rounded-full"
+                        />
+                        <span className="relative bg-gradient-to-br from-natural via-primary-alt to-primary bg-clip-text font-display text-[13px] font-bold tracking-[0.08em] text-transparent">
+                            {profile.initials}
+                        </span>
+                    </span>
                 </a>
 
-                <div className="hidden items-center gap-1 md:flex">
+                <div
+                    className={`hidden items-center transition-all duration-500 ease-out md:absolute md:top-1/2 md:flex md:-translate-y-1/2 ${
+                        scrolled
+                            ? "md:left-1/2 md:-translate-x-1/2"
+                            : "md:left-[calc(100%-2rem-11rem)] md:-translate-x-full"
+                    }`}
+                >
                     <ul className="flex items-center gap-1">
                         {navigation.map((item) => (
                             <li key={item.href}>
@@ -60,9 +79,18 @@ export default function Navbar() {
                             </li>
                         ))}
                     </ul>
+                </div>
+
+                <div
+                    className={`hidden items-center gap-3 transition-all duration-500 ease-out md:absolute md:right-8 md:top-1/2 md:flex md:-translate-y-1/2 ${
+                        scrolled
+                            ? "pointer-events-none translate-x-10 opacity-0"
+                            : "translate-x-0 opacity-100"
+                    }`}
+                >
                     <span
                         aria-hidden="true"
-                        className="mx-2 h-5 w-px bg-border/80"
+                        className="h-5 w-px bg-border/80"
                     />
                     <ProfileLinks />
                 </div>
@@ -73,7 +101,7 @@ export default function Navbar() {
                     aria-expanded={open}
                     aria-controls="mobile-navigation"
                     onClick={() => setOpen((value) => !value)}
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-border/70 text-natural transition hover:border-primary/60 hover:text-primary-alt md:hidden"
+                    className="ml-auto flex h-11 w-11 items-center justify-center rounded-full border border-border/70 text-natural transition hover:border-primary/60 hover:text-primary-alt md:hidden"
                 >
                     {open ? (
                         <X size={20} aria-hidden="true" />

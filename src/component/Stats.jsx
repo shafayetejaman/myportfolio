@@ -1,5 +1,6 @@
 import { ExternalLink } from "lucide-react"
 import { problemSolvingProfiles, stats } from "../data/stats"
+import CountUp from "./ui/CountUp"
 import Reveal from "./ui/Reveal"
 
 export default function Stats() {
@@ -14,8 +15,11 @@ export default function Stats() {
                             delay={index * 80}
                             className="rounded-2xl border border-border/70 bg-card-gradient p-4 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_0_36px_rgba(34,197,94,0.28)] sm:p-5"
                         >
-                            <p className="font-display text-3xl font-semibold tracking-tight text-natural sm:text-4xl">
-                                {stat.value}
+                            <p className="font-display text-3xl font-semibold tracking-tight text-natural tabular-nums sm:text-4xl">
+                                <CountUp
+                                    value={stat.value}
+                                    delay={index * 80}
+                                />
                             </p>
                             <p className="mt-2 text-sm font-medium text-subtitle">
                                 {stat.label}

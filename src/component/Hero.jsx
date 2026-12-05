@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { ArrowRight, Download, Eye, X } from "lucide-react"
 import { profile } from "../data/profile"
 import Button from "./ui/Button"
@@ -8,9 +8,13 @@ import Reveal from "./ui/Reveal"
 
 const RESUME_URL = "/resume-shafayet.pdf"
 const RESUME_DOWNLOAD_NAME = "A.M-Shafayet-E-Jaman-Resume.pdf"
+// Left reveal duration (700ms) + last delay (220ms) + small buffer
+const ORBIT_START_DELAY = 1000
 
 export default function Hero() {
     const [resumeOpen, setResumeOpen] = useState(false)
+    const [orbitReady, setOrbitReady] = useState(false)
+    const orbitTimerRef = useRef(null)
 
     useEffect(() => {
         if (!resumeOpen) return
@@ -29,6 +33,19 @@ export default function Hero() {
         }
     }, [resumeOpen])
 
+    useEffect(() => {
+        return () => {
+            if (orbitTimerRef.current) clearTimeout(orbitTimerRef.current)
+        }
+    }, [])
+
+    const handleLeftReady = () => {
+        if (orbitReady || orbitTimerRef.current) return
+        orbitTimerRef.current = setTimeout(() => {
+            setOrbitReady(true)
+        }, ORBIT_START_DELAY)
+    }
+
     return (
         <section
             id="about"
@@ -41,7 +58,7 @@ export default function Hero() {
             />
 
             <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-6">
-                <Reveal>
+                <Reveal onVisible={handleLeftReady}>
                     <p className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary sm:text-sm">
                         <span
                             aria-hidden="true"
@@ -78,7 +95,17 @@ export default function Hero() {
                             onClick={() => setResumeOpen(true)}
                         >
                             <Eye size={18} aria-hidden="true" />
-                            Preview resume
+                            <span className="inline-grid">
+                                <span
+                                    aria-hidden="true"
+                                    className="invisible col-start-1 row-start-1"
+                                >
+                                    Preview resume
+                                </span>
+                                <span className="typewriter col-start-1 row-start-1 justify-self-start">
+                                    Preview resume
+                                </span>
+                            </span>
                         </Button>
                         <Button href="#contact" variant="outline">
                             Get in touch
@@ -88,9 +115,9 @@ export default function Hero() {
                     <ProfileLinks variant="text" className="mt-6" />
                 </Reveal>
 
-                <Reveal delay={120} className="flex justify-center lg:justify-end">
-                    <Orbit />
-                </Reveal>
+                <div className="flex justify-center lg:justify-end">
+                    <Orbit active={orbitReady} />
+                </div>
             </div>
 
             {resumeOpen && (
