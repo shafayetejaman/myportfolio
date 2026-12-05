@@ -48,6 +48,8 @@ export default function Orbit({ active = false, onComplete }) {
                         style={{
                             "--tilt": `${ring.tilt}deg`,
                             "--yaw": `${ring.yaw}deg`,
+                            "--shift-x": `${ring.shiftX}px`,
+                            "--shift-y": `${ring.shiftY}px`,
                         }}
                     >
                         <div

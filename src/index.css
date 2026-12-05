@@ -52,7 +52,12 @@
         top: 50%;
         width: 0;
         height: 0;
-        transform: rotateY(var(--yaw)) rotateX(var(--tilt));
+        transform: translate3d(
+                calc(var(--shift-x, 0px) * var(--orbit-scale)),
+                calc(var(--shift-y, 0px) * var(--orbit-scale)),
+                0
+            )
+            rotateY(var(--yaw)) rotateX(var(--tilt));
         transform-style: preserve-3d;
     }
 
