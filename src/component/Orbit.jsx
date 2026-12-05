@@ -1,7 +1,29 @@
+import { useEffect, useRef } from "react"
 import { orbit } from "../data/orbit"
 
-export default function Orbit({ active = false }) {
+export default function Orbit({ active = false, onComplete }) {
     let itemIndex = 0
+    const totalItems = orbit.rings.reduce((n, ring) => n + ring.items.length, 0)
+    const doneRef = useRef(false)
+    const onCompleteRef = useRef(onComplete)
+
+    useEffect(() => {
+        onCompleteRef.current = onComplete
+    }, [onComplete])
+
+    useEffect(() => {
+        if (!active || doneRef.current) return
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            doneRef.current = true
+            onCompleteRef.current?.()
+        }
+    }, [active])
+
+    const handleBadgeAnimationEnd = (event, isLast) => {
+        if (!isLast || event.animationName !== "orbit-badge-enter" || doneRef.current) return
+        doneRef.current = true
+        onCompleteRef.current?.()
+    }
 
     return (
         <div
@@ -64,6 +86,12 @@ export default function Orbit({ active = false }) {
                                                     style={{
                                                         "--enter-delay": `${delay}ms`,
                                                     }}
+                                                    onAnimationEnd={(event) =>
+                                                        handleBadgeAnimationEnd(
+                                                            event,
+                                                            itemIndex === totalItems
+                                                        )
+                                                    }
                                                 >
                                                     <Icon className="h-6 w-6" />
                                                 </span>

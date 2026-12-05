@@ -15,4 +15,19 @@ export default defineConfig({
             interval: 400,
         },
     },
+    build: {
+        rollupOptions: {
+            output: {
+                // PDF.js resolves its WASM helpers by filename, so keep their
+                // emitted names stable instead of hashing them.
+                assetFileNames: (assetInfo) => {
+                    const name =
+                        assetInfo.names?.[0] ?? assetInfo.name ?? ""
+                    return name.endsWith(".wasm")
+                        ? "assets/[name][extname]"
+                        : "assets/[name]-[hash][extname]"
+                },
+            },
+        },
+    },
 })

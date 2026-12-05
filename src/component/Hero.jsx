@@ -1,20 +1,27 @@
-import { useEffect, useRef, useState } from "react"
-import { ArrowRight, Download, Eye, X } from "lucide-react"
+import { lazy, Suspense, useEffect, useRef, useState } from "react"
+import { ArrowRight, Eye, Loader2 } from "lucide-react"
 import { profile } from "../data/profile"
 import Button from "./ui/Button"
 import Orbit from "./Orbit"
 import ProfileLinks from "./ProfileLinks"
 import Reveal from "./ui/Reveal"
 
+const ResumePreview = lazy(() => import("./ResumePreview"))
+
 const RESUME_URL = "/resume-shafayet.pdf"
 const RESUME_DOWNLOAD_NAME = "A.M-Shafayet-E-Jaman-Resume.pdf"
+const RESUME_LABEL = "Preview resume"
 // Left reveal duration (700ms) + last delay (220ms) + small buffer
 const ORBIT_START_DELAY = 1000
 
 export default function Hero() {
     const [resumeOpen, setResumeOpen] = useState(false)
     const [orbitReady, setOrbitReady] = useState(false)
+    const [resumeBtnReady, setResumeBtnReady] = useState(false)
+    const [typewriterReady, setTypewriterReady] = useState(false)
     const orbitTimerRef = useRef(null)
+    const resumeBtnTimerRef = useRef(null)
+    const typewriterTimerRef = useRef(null)
 
     useEffect(() => {
         if (!resumeOpen) return
@@ -36,6 +43,8 @@ export default function Hero() {
     useEffect(() => {
         return () => {
             if (orbitTimerRef.current) clearTimeout(orbitTimerRef.current)
+            if (resumeBtnTimerRef.current) clearTimeout(resumeBtnTimerRef.current)
+            if (typewriterTimerRef.current) clearTimeout(typewriterTimerRef.current)
         }
     }, [])
 
@@ -44,6 +53,23 @@ export default function Hero() {
         orbitTimerRef.current = setTimeout(() => {
             setOrbitReady(true)
         }, ORBIT_START_DELAY)
+    }
+
+    const handleOrbitComplete = () => {
+        // Let the finished globe settle for a moment before showing the button.
+        if (resumeBtnTimerRef.current) return
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            setResumeBtnReady(true)
+            setTypewriterReady(true)
+            return
+        }
+        resumeBtnTimerRef.current = setTimeout(() => {
+            setResumeBtnReady(true)
+            // Start typing after the slide-in finishes.
+            typewriterTimerRef.current = setTimeout(() => {
+                setTypewriterReady(true)
+            }, 550)
+        }, 900)
     }
 
     return (
@@ -58,7 +84,7 @@ export default function Hero() {
             />
 
             <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-6">
-                <Reveal onVisible={handleLeftReady}>
+                <Reveal onVisible={handleLeftReady} className="min-w-0 transform-gpu">
                     <p className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary sm:text-sm">
                         <span
                             aria-hidden="true"
@@ -89,24 +115,38 @@ export default function Hero() {
                             View my projects
                             <ArrowRight size={18} aria-hidden="true" />
                         </Button>
-                        <Button
-                            type="button"
-                            variant="outline"
-                            onClick={() => setResumeOpen(true)}
-                        >
-                            <Eye size={18} aria-hidden="true" />
-                            <span className="inline-grid">
-                                <span
-                                    aria-hidden="true"
-                                    className="invisible col-start-1 row-start-1"
+                        {resumeBtnReady && (
+                            <span
+                                className="resume-btn-enter inline-flex"
+                                onAnimationEnd={(event) => {
+                                    if (event.animationName === "resume-btn-enter") {
+                                        setTypewriterReady(true)
+                                    }
+                                }}
+                            >
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    onClick={() => setResumeOpen(true)}
                                 >
-                                    Preview resume
-                                </span>
-                                <span className="typewriter col-start-1 row-start-1 justify-self-start">
-                                    Preview resume
-                                </span>
+                                    <Eye size={18} aria-hidden="true" />
+                                    <span className="inline-grid">
+                                        <span
+                                            aria-hidden="true"
+                                            className="invisible col-start-1 row-start-1"
+                                        >
+                                            {RESUME_LABEL}
+                                        </span>
+                                        <span
+                                            className={`typewriter col-start-1 row-start-1 justify-self-start ${typewriterReady ? "is-active" : ""}`}
+                                            aria-hidden="true"
+                                        >
+                                            {RESUME_LABEL}
+                                        </span>
+                                    </span>
+                                </Button>
                             </span>
-                        </Button>
+                        )}
                         <Button href="#contact" variant="outline">
                             Get in touch
                         </Button>
@@ -115,61 +155,41 @@ export default function Hero() {
                     <ProfileLinks variant="text" className="mt-6" />
                 </Reveal>
 
-                <div className="flex justify-center lg:justify-end">
-                    <Orbit active={orbitReady} />
+                <div className="min-w-0 flex w-full justify-center overflow-x-clip lg:justify-end">
+                    <Orbit active={orbitReady} onComplete={handleOrbitComplete} />
                 </div>
             </div>
 
             {resumeOpen && (
-                <div
-                    className="fixed inset-0 z-[70] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
-                    role="dialog"
-                    aria-modal="true"
-                    aria-label="Resume preview"
-                    onClick={(event) => {
-                        if (event.target === event.currentTarget) {
-                            setResumeOpen(false)
-                        }
-                    }}
+                <Suspense
+                    fallback={
+                        <div
+                            className="fixed inset-0 z-[70] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+                            role="status"
+                            aria-live="polite"
+                            onClick={(event) => {
+                                if (event.target === event.currentTarget) {
+                                    setResumeOpen(false)
+                                }
+                            }}
+                        >
+                            <div className="flex items-center gap-3 rounded-full border border-border/70 bg-background/80 px-5 py-3 text-sm text-subtitle shadow-glow-sm">
+                                <Loader2
+                                    size={18}
+                                    className="animate-spin text-primary"
+                                    aria-hidden="true"
+                                />
+                                Loading preview…
+                            </div>
+                        </div>
+                    }
                 >
-                    <div className="flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-border/70 bg-background shadow-[0_0_60px_rgba(34,197,94,0.2)]">
-                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 bg-surface/30 px-4 py-3 sm:px-6">
-                            <div>
-                                <p className="font-display text-lg font-semibold text-natural">
-                                    Resume
-                                </p>
-                                <p className="text-sm text-subtitle">
-                                    {profile.name}
-                                </p>
-                            </div>
-                            <div className="flex items-center gap-2">
-                                <a
-                                    href={RESUME_URL}
-                                    download={RESUME_DOWNLOAD_NAME}
-                                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-primary-alt px-5 py-2.5 text-sm font-semibold text-background shadow-glow-sm transition duration-200 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-glow"
-                                >
-                                    <Download size={16} aria-hidden="true" />
-                                    Download
-                                </a>
-                                <button
-                                    type="button"
-                                    onClick={() => setResumeOpen(false)}
-                                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border/70 bg-background/40 text-subtitle transition duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:text-primary-alt"
-                                    aria-label="Close resume preview"
-                                >
-                                    <X size={18} aria-hidden="true" />
-                                </button>
-                            </div>
-                        </div>
-                        <div className="flex-1 bg-[#111]">
-                            <iframe
-                                src={`${RESUME_URL}#view=FitH`}
-                                title="Resume preview"
-                                className="h-full w-full"
-                            />
-                        </div>
-                    </div>
-                </div>
+                    <ResumePreview
+                        url={RESUME_URL}
+                        downloadName={RESUME_DOWNLOAD_NAME}
+                        onClose={() => setResumeOpen(false)}
+                    />
+                </Suspense>
             )}
         </section>
     )
