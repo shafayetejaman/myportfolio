@@ -1,0 +1,53 @@
+import { ExternalLink } from "lucide-react"
+import { problemSolvingProfiles, stats } from "../data/stats"
+
+export default function Stats() {
+    return (
+        <section aria-label="Career highlights" className="pb-4 sm:pb-6">
+            <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+                <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+                    {stats.map((stat) => (
+                        <article
+                            key={stat.label}
+                            className="rounded-2xl border border-border/70 bg-card-gradient p-4 sm:p-5"
+                        >
+                            <p className="font-display text-3xl font-semibold tracking-tight text-natural sm:text-4xl">
+                                {stat.value}
+                            </p>
+                            <p className="mt-2 text-sm font-medium text-subtitle">
+                                {stat.label}
+                            </p>
+                            <p className="mt-1 text-xs text-primary-alt">
+                                {stat.detail}
+                            </p>
+                        </article>
+                    ))}
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border border-border/50 bg-surface/20 px-4 py-3 sm:px-5">
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+                        Profiles
+                    </p>
+                    <ul className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                        {problemSolvingProfiles.map((profile) => (
+                            <li key={profile.label}>
+                                <a
+                                    href={profile.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex min-h-11 items-center gap-1.5 text-sm font-medium text-subtitle transition hover:text-primary-alt"
+                                >
+                                    {profile.label}
+                                    <ExternalLink
+                                        size={14}
+                                        aria-hidden="true"
+                                    />
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+        </section>
+    )
+}
