@@ -6,6 +6,7 @@ import {
     Newspaper,
 } from "lucide-react"
 import { experience } from "../data/experience"
+import Reveal from "./ui/Reveal"
 import Section from "./ui/Section"
 
 const icons = {
@@ -19,10 +20,12 @@ export default function Experience() {
     return (
         <Section id="experience" title="Experience">
             <div className="space-y-4">
-                {experience.map((job) => (
-                    <article
+                {experience.map((job, jobIndex) => (
+                    <Reveal
                         key={`${job.role}-${job.company}`}
-                        className="rounded-3xl border border-border/70 bg-card-gradient p-5 sm:p-7 lg:p-8"
+                        as="article"
+                        delay={jobIndex * 100}
+                        className="rounded-3xl border border-border/70 bg-card-gradient p-5 hover:-translate-y-1.5 hover:border-primary/45 hover:shadow-[0_0_45px_rgba(34,197,94,0.24)] sm:p-7 lg:p-8"
                     >
                         <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                             <div className="flex items-start gap-4">
@@ -47,13 +50,15 @@ export default function Experience() {
                         </div>
 
                         <div className="mt-6 grid gap-3 md:grid-cols-3">
-                            {job.projects.map((project) => {
+                            {job.projects.map((project, index) => {
                                 const Icon = icons[project.icon]
 
                                 return (
-                                    <article
+                                    <Reveal
                                         key={project.title}
-                                        className="flex h-full flex-col rounded-2xl border border-border/60 bg-background/45 p-5"
+                                        as="article"
+                                        delay={120 + index * 90}
+                                        className="flex h-full flex-col rounded-2xl border border-border/60 bg-background/45 p-5 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_0_28px_rgba(34,197,94,0.2)]"
                                     >
                                         <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-border/60 bg-surface/40 text-primary-alt">
                                             <Icon
@@ -82,11 +87,11 @@ export default function Experience() {
                                                 />
                                             </a>
                                         )}
-                                    </article>
+                                    </Reveal>
                                 )
                             })}
                         </div>
-                    </article>
+                    </Reveal>
                 ))}
             </div>
         </Section>

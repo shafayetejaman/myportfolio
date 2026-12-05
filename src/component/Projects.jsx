@@ -1,5 +1,6 @@
 import { ExternalLink, FolderGit2, Github } from "lucide-react"
 import { projects } from "../data/projects"
+import Reveal from "./ui/Reveal"
 import Section from "./ui/Section"
 import Tag from "./ui/Tag"
 
@@ -12,10 +13,12 @@ export default function Projects() {
     return (
         <Section id="projects" title="Projects">
             <div className="grid gap-4 md:grid-cols-2">
-                {projects.map((project) => (
-                    <article
+                {projects.map((project, index) => (
+                    <Reveal
                         key={project.title}
-                        className="flex h-full flex-col rounded-3xl border border-border/70 bg-card-gradient p-5 transition duration-200 hover:border-primary/40 sm:p-7"
+                        as="article"
+                        delay={index * 100}
+                        className="flex h-full flex-col rounded-3xl border border-border/70 bg-card-gradient p-5 hover:-translate-y-2 hover:border-primary/50 hover:shadow-[0_0_45px_rgba(34,197,94,0.3)] sm:p-7"
                     >
                         <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-border/70 bg-surface/50 text-primary-alt">
                             <FolderGit2 size={20} aria-hidden="true" />
@@ -52,7 +55,7 @@ export default function Projects() {
                                 )
                             })}
                         </div>
-                    </article>
+                    </Reveal>
                 ))}
             </div>
         </Section>

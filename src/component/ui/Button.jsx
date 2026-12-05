@@ -2,9 +2,9 @@ import { classNameJoin } from "../../utils"
 
 const variants = {
     primary:
-        "bg-gradient-to-r from-primary to-primary-alt text-background shadow-glow-sm hover:brightness-105",
+        "bg-gradient-to-r from-primary to-primary-alt text-background shadow-glow-sm hover:-translate-y-1 hover:shadow-glow hover:brightness-110",
     outline:
-        "border border-border bg-background/40 text-natural hover:border-primary/60 hover:bg-surface/40 hover:text-primary-alt",
+        "border border-border bg-background/40 text-natural hover:-translate-y-1 hover:border-primary/60 hover:bg-surface/50 hover:text-primary-alt hover:shadow-glow-sm",
 }
 
 export default function Button({
@@ -15,7 +15,7 @@ export default function Button({
     ...props
 }) {
     const classes = classNameJoin(
-        "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200",
+        "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 will-change-transform",
         variants[variant],
         className
     )

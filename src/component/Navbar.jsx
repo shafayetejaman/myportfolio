@@ -6,6 +6,7 @@ import ProfileLinks from "./ProfileLinks"
 
 export default function Navbar() {
     const [open, setOpen] = useState(false)
+    const [scrolled, setScrolled] = useState(false)
 
     useEffect(() => {
         if (!open) return
@@ -18,8 +19,23 @@ export default function Navbar() {
         return () => document.removeEventListener("keydown", onKeyDown)
     }, [open])
 
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 8)
+        onScroll()
+        window.addEventListener("scroll", onScroll, { passive: true })
+        return () => window.removeEventListener("scroll", onScroll)
+    }, [])
+
+    const isSolid = scrolled || open
+
     return (
-        <header className="fixed inset-x-0 top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl">
+        <header
+            className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+                isSolid
+                    ? "border-b border-border/50 bg-black"
+                    : "border-b border-transparent bg-transparent"
+            }`}
+        >
             <nav
                 aria-label="Main navigation"
                 className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8"

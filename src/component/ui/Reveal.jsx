@@ -1,0 +1,62 @@
+import { forwardRef, useEffect, useRef, useState } from "react"
+
+const Reveal = forwardRef(function Reveal(
+    {
+        as: Tag = "div",
+        className = "",
+        delay = 0,
+        threshold = 0.15,
+        once = true,
+        children,
+        style,
+        ...props
+    },
+    forwardedRef
+) {
+    const localRef = useRef(null)
+    const [visible, setVisible] = useState(false)
+
+    const setRef = (node) => {
+        localRef.current = node
+        if (typeof forwardedRef === "function") forwardedRef(node)
+        else if (forwardedRef) forwardedRef.current = node
+    }
+
+    useEffect(() => {
+        const node = localRef.current
+        if (!node) return
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            setVisible(true)
+            return
+        }
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setVisible(true)
+                    if (once) observer.unobserve(node)
+                } else if (!once) {
+                    setVisible(false)
+                }
+            },
+            { threshold, rootMargin: "0px 0px -8% 0px" }
+        )
+
+        observer.observe(node)
+        return () => observer.disconnect()
+    }, [once, threshold])
+
+    return (
+        <Tag
+            ref={setRef}
+            className={`reveal ${visible ? "is-visible" : ""} ${className}`.trim()}
+            style={{ "--reveal-delay": `${delay}ms`, ...style }}
+            {...props}
+        >
+            {children}
+        </Tag>
+    )
+})
+
+export default Reveal

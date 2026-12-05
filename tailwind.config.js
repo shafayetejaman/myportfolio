@@ -20,11 +20,11 @@ export default {
             },
             backgroundImage: {
                 "hero-glow":
-                    "radial-gradient(circle at 50% 42%, rgba(34, 197, 94, 0.42) 0%, rgba(134, 239, 172, 0.16) 35%, rgba(34, 197, 94, 0.04) 58%, transparent 74%)",
+                    "radial-gradient(circle at 50% 40%, rgba(180, 255, 210, 0.82) 0%, rgba(134, 239, 172, 0.62) 14%, rgba(34, 197, 94, 0.42) 30%, rgba(34, 197, 94, 0.18) 48%, rgba(34, 197, 94, 0.07) 64%, transparent 82%)",
                 "name-gradient":
-                    "linear-gradient(100deg, #D6FFE6 0%, #86EFAC 28%, #22C55E 62%, #B7F7CF 100%)",
+                    "linear-gradient(100deg, #0F5A35 0%, #1A8A50 28%, #5FE39A 60%, #EFFFF7 100%)",
                 "card-gradient":
-                    "linear-gradient(145deg, rgba(15, 42, 29, 0.9) 0%, rgba(0, 0, 0, 0.96) 72%)",
+                    "linear-gradient(145deg, rgba(40, 110, 72, 0.72) 0%, rgba(16, 52, 35, 0.92) 42%, rgba(6, 20, 14, 0.98) 100%)",
                 "contact-gradient":
                     "linear-gradient(120deg, #1F6A45 0%, #123D29 32%, #000000 100%)",
             },

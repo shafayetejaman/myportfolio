@@ -3,6 +3,7 @@ import { contact } from "../data/contact"
 import { profile } from "../data/profile"
 import Button from "./ui/Button"
 import ProfileLinks from "./ProfileLinks"
+import Reveal from "./ui/Reveal"
 
 const socialLinks = profile.socials.filter((social) => social.icon !== "mail")
 
@@ -14,7 +15,7 @@ export default function Contact() {
             className="scroll-mt-24 pb-16 pt-16 sm:pt-20 lg:pb-24"
         >
             <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-                <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-contact-gradient p-6 shadow-glow sm:p-10 lg:p-14">
+                <Reveal className="relative overflow-hidden rounded-3xl border border-border/70 bg-contact-gradient p-6 shadow-glow sm:p-10 lg:p-14">
                     <div
                         aria-hidden="true"
                         className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 bg-hero-glow"
@@ -51,7 +52,7 @@ export default function Contact() {
                             />
                         </div>
                     </div>
-                </div>
+                </Reveal>
             </div>
         </section>
     )

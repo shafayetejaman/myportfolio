@@ -1,5 +1,6 @@
 import { ExternalLink, Github, GraduationCap } from "lucide-react"
 import { education } from "../data/education"
+import Reveal from "./ui/Reveal"
 import Section from "./ui/Section"
 
 const icons = {
@@ -13,7 +14,7 @@ export default function Education() {
     return (
         <Section id="education" title="Education & learning">
             <div className="grid gap-4 lg:grid-cols-2">
-                <article className="rounded-3xl border border-border/70 bg-card-gradient p-5 sm:p-7">
+                <Reveal as="article" className="rounded-3xl border border-border/70 bg-card-gradient p-5 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_0_40px_rgba(34,197,94,0.26)] sm:p-7">
                     <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-border/70 bg-surface/50 text-primary-alt">
                         <GraduationCap size={20} aria-hidden="true" />
                     </span>
@@ -33,9 +34,9 @@ export default function Education() {
                             {degree.detail}
                         </span>
                     </div>
-                </article>
+                </Reveal>
 
-                <article className="rounded-3xl border border-border/70 bg-card-gradient p-5 sm:p-7">
+                <Reveal as="article" delay={100} className="rounded-3xl border border-border/70 bg-card-gradient p-5 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_0_40px_rgba(34,197,94,0.26)] sm:p-7">
                     <h3 className="font-display text-xl font-semibold text-natural sm:text-2xl">
                         {learning.title}
                     </h3>
@@ -74,7 +75,7 @@ export default function Education() {
                             )
                         })}
                     </ul>
-                </article>
+                </Reveal>
             </div>
         </Section>
     )

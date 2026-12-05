@@ -9,7 +9,7 @@ export default function Orbit() {
         >
             <div
                 aria-hidden="true"
-                className="absolute left-1/2 top-1/2 h-52 w-52 -translate-x-1/2 -translate-y-1/2 rounded-full bg-hero-glow blur-2xl"
+                className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-hero-glow blur-2xl"
             />
 
             {orbit.rings.map((ring) => (
@@ -22,6 +22,13 @@ export default function Orbit() {
                         "--yaw": `${ring.yaw}deg`,
                     }}
                 >
+                    <div
+                        className="orbit-path"
+                        style={{
+                            "--radius": `${ring.radius}px`,
+                        }}
+                    />
+
                     {ring.items.map((item, index) => {
                         const Icon = item.Icon
                         const start =
