@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react"
 import { orbit } from "../data/orbit"
+import AiBrainIcon from "./AiBrainIcon"
 
 export default function Orbit({ active = false, onComplete }) {
     let itemIndex = 0
@@ -105,7 +106,9 @@ export default function Orbit({ active = false, onComplete }) {
                 )
             })}
 
-            <div aria-hidden="true" className="orbit-core shadow-sphere" />
+            <div aria-hidden="true" className="orbit-core">
+                <AiBrainIcon className="orbit-core-icon" />
+            </div>
         </div>
     )
 }
