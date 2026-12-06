@@ -1,19 +1,27 @@
-import { ExternalLink, FolderGit2, Github } from "lucide-react"
+import { ExternalLink, FolderGit2, Github, GraduationCap, Server, Wrench } from "lucide-react"
 import { projects } from "../data/projects"
+import { getToolIcon } from "./TechIcons"
 import Reveal from "./ui/Reveal"
 import Section from "./ui/Section"
-import Tag from "./ui/Tag"
 
 const icons = {
     external: ExternalLink,
     github: Github,
 }
 
+const projectIcons = {
+    "OnlineTeacher.com": GraduationCap,
+    "HTTP Server From Scratch": Server,
+}
+
 export default function Projects() {
     return (
         <Section id="projects" title="Projects">
             <div className="grid gap-4 md:grid-cols-2">
-                {projects.map((project, index) => (
+                {projects.map((project, index) => {
+                    const ProjectIcon = projectIcons[project.title] || FolderGit2
+
+                    return (
                     <Reveal
                         key={project.title}
                         as="article"
@@ -21,7 +29,7 @@ export default function Projects() {
                         className="flex h-full flex-col rounded-3xl border border-border/70 bg-card-gradient p-5 hover:-translate-y-2 hover:border-primary/50 hover:shadow-[0_0_45px_rgba(34,197,94,0.3)] sm:p-7"
                     >
                         <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-border/70 bg-surface/50 text-primary-alt">
-                            <FolderGit2 size={20} aria-hidden="true" />
+                            <ProjectIcon size={20} aria-hidden="true" />
                         </span>
 
                         <h3 className="mt-5 font-display text-xl font-semibold text-natural sm:text-2xl">
@@ -32,9 +40,21 @@ export default function Projects() {
                         </p>
 
                         <ul className="mt-5 flex flex-wrap gap-2">
-                            {project.tech.map((tech) => (
-                                <Tag key={tech}>{tech}</Tag>
-                            ))}
+                            {project.tech.map((tech) => {
+                                const Icon = getToolIcon(tech) || Wrench
+
+                                return (
+                                    <li
+                                        key={tech}
+                                        className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-surface/40 px-3 py-1.5 text-xs font-medium text-primary-alt"
+                                    >
+                                        <span className="flex h-4 w-4 shrink-0 items-center justify-center text-primary">
+                                            <Icon className="h-4 w-4" />
+                                        </span>
+                                        <span>{tech}</span>
+                                    </li>
+                                )
+                            })}
                         </ul>
 
                         <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-border/50 pt-4">
@@ -56,7 +76,8 @@ export default function Projects() {
                             })}
                         </div>
                     </Reveal>
-                ))}
+                    )
+                })}
             </div>
         </Section>
     )

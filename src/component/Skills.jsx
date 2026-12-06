@@ -1,7 +1,8 @@
+import { Code2 } from "lucide-react"
 import { skills } from "../data/skills"
+import { getToolIcon } from "./TechIcons"
 import Reveal from "./ui/Reveal"
 import Section from "./ui/Section"
-import Tag from "./ui/Tag"
 
 export default function Skills() {
     return (
@@ -18,9 +19,21 @@ export default function Skills() {
                             {group.title}
                         </h3>
                         <ul className="mt-4 flex flex-wrap gap-2">
-                            {group.items.map((skill) => (
-                                <Tag key={skill}>{skill}</Tag>
-                            ))}
+                            {group.items.map((skill) => {
+                                const Icon = getToolIcon(skill) || Code2
+
+                                return (
+                                    <li
+                                        key={skill}
+                                        className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-surface/40 px-3 py-1.5 text-xs font-medium text-primary-alt"
+                                    >
+                                        <span className="flex h-4 w-4 shrink-0 items-center justify-center text-primary">
+                                            <Icon className="h-4 w-4" />
+                                        </span>
+                                        <span>{skill}</span>
+                                    </li>
+                                )
+                            })}
                         </ul>
                     </Reveal>
                 ))}
