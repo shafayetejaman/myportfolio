@@ -84,6 +84,14 @@ export default function Hero({ coreAlert = false, onAlertChange }) {
                 className="hero-ambient pointer-events-none absolute left-1/2 top-[-100px] h-[720px] w-[1500px] max-w-[160vw] -translate-x-1/2 bg-hero-glow sm:top-[-140px] sm:h-[980px]"
             />
 
+            {/* Fade the lower glow back to black so the hero melts into the
+                stat cards instead of leaving a tinted line above them. It sits
+                above the ambient glow but below the content wrapper. */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-black sm:h-44"
+            />
+
             <div className="relative mx-auto grid w-full max-w-6xl items-center gap-5 px-5 sm:px-8 sm:gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-6">
                 <Reveal className="order-2 min-w-0 transform-gpu lg:order-none">
                     <div className="flex flex-col">

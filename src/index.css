@@ -45,7 +45,7 @@
     --color-surface: 42 15 15;
     --color-surface-alt: 77 27 27;
     --color-secondary: 127 29 29;
-    --color-border: 127 29 29;
+    --color-border: 72 19 19;
     --glow-1: 255 210 210;
     --glow-2: 252 165 165;
     --glow-3: 239 68 68;
@@ -58,10 +58,12 @@
     --card-3: 26 9 9;
 }
 
-/* Red hero surface, frame, and inner shade. */
+/* Red hero surface, frame, and inner shade. The inset glow stays as faint as
+   the green palette's so the frame reads near-black instead of washing the
+   edges red, and so the bottom edge still fades into the card section below. */
 .hero-section.hero-alert {
     background-color: rgb(12 3 5);
-    box-shadow: inset 0 0 160px rgb(var(--color-primary) / 0.14);
+    box-shadow: inset 0 0 140px rgb(var(--color-primary) / 0.02);
 }
 
 /* The section-wide halo stays dark until the globe has powered up, then
