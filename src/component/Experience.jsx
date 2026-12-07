@@ -18,6 +18,12 @@ const icons = {
     bot: Bot,
 }
 
+// Inner project cards reveal one after another instead of overlapping.
+// The stagger matches the reveal duration plus a short gap, so only one
+// card is moving at a time.
+const INNER_REVEAL_DURATION = 600
+const INNER_REVEAL_GAP = 100
+
 export default function Experience() {
     return (
         <Section id="experience" title="Experience">
@@ -59,7 +65,12 @@ export default function Experience() {
                                     <Reveal
                                         key={project.title}
                                         as="article"
-                                        delay={120 + index * 90}
+                                        delay={
+                                            index *
+                                            (INNER_REVEAL_DURATION +
+                                                INNER_REVEAL_GAP)
+                                        }
+                                        duration={INNER_REVEAL_DURATION}
                                         className="flex h-full flex-col items-center rounded-2xl border border-border/60 bg-background/45 p-5 text-center hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_0_28px_rgba(34,197,94,0.2)] sm:items-start sm:text-left"
                                     >
                                         <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-border/60 bg-surface/40 text-primary-alt">
@@ -87,7 +98,7 @@ export default function Experience() {
                                                     return (
                                                         <li
                                                             key={tool}
-                                                            className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-surface/35 px-2.5 py-1 text-[11px] font-medium text-primary-alt"
+                                                            className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-surface/35 px-2.5 py-1 text-[11px] font-medium text-primary-alt transition-transform duration-200 hover:-translate-y-1"
                                                         >
                                                             <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center text-primary">
                                                                 <ToolIcon className="h-3.5 w-3.5" />

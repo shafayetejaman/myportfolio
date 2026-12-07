@@ -139,6 +139,11 @@ header.navbar-alert .navbar-menu {
         scroll-behavior: smooth;
         -ms-overflow-style: none;
         scrollbar-width: none;
+        /* Hard-block sideways overflow on every browser. The skill pills
+           start ~70vw off-screen, so without this the root can become
+           horizontally scrollable on some mobile browsers. */
+        overflow-x: hidden;
+        overscroll-behavior-x: none;
     }
 
     html::-webkit-scrollbar {
@@ -147,7 +152,8 @@ header.navbar-alert .navbar-menu {
 
     body {
         @apply bg-background font-sans text-natural antialiased;
-        overflow-x: clip;
+        overflow-x: hidden;
+        overscroll-behavior-x: none;
     }
 
     ::selection {
@@ -379,9 +385,12 @@ header.navbar-alert .navbar-menu {
         translate: -18px 22px;
         scale: 0.98;
         transition:
-            opacity 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-            translate 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-            scale 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+            opacity var(--reveal-duration, 700ms)
+                cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+            translate var(--reveal-duration, 700ms)
+                cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+            scale var(--reveal-duration, 700ms)
+                cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
             transform 280ms ease 0ms,
             box-shadow 280ms ease 0ms,
             border-color 280ms ease 0ms;
@@ -403,6 +412,34 @@ header.navbar-alert .navbar-menu {
     .reveal.reveal-up.is-visible {
         translate: 0 0;
         scale: 1;
+    }
+
+    /* Skill pills queue in from alternating screen edges once their card
+       is revealed. The `translate` property is animated (not `transform`)
+       so the existing hover:-translate-y-1 still works on top of it. */
+    .skill-pill {
+        opacity: 0;
+        translate: var(--pill-from, -70vw) 0;
+        will-change: opacity, translate;
+    }
+
+    .reveal.is-visible .skill-pill {
+        animation: skill-pill-in 760ms cubic-bezier(0.16, 1, 0.3, 1)
+            var(--pill-delay, 0ms) both;
+    }
+
+    @keyframes skill-pill-in {
+        0% {
+            opacity: 0;
+            translate: var(--pill-from, -70vw) 0;
+        }
+        60% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 1;
+            translate: 0 0;
+        }
     }
 
     @keyframes orbit-spin {
@@ -821,6 +858,13 @@ header.navbar-alert .navbar-menu {
         opacity: 1;
         transform: none;
         transition: none;
+        will-change: auto;
+    }
+
+    .skill-pill {
+        opacity: 1;
+        translate: none;
+        animation: none;
         will-change: auto;
     }
 }

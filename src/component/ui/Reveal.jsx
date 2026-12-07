@@ -5,6 +5,7 @@ const Reveal = forwardRef(function Reveal(
         as: Tag = "div",
         className = "",
         delay = 0,
+        duration,
         threshold = 0.15,
         rootMargin = "0px 0px -14% 0px",
         once = true,
@@ -55,7 +56,11 @@ const Reveal = forwardRef(function Reveal(
         <Tag
             ref={setRef}
             className={`reveal ${visible ? "is-visible" : ""} ${className}`.trim()}
-            style={{ "--reveal-delay": `${delay}ms`, ...style }}
+            style={{
+                "--reveal-delay": `${delay}ms`,
+                ...(duration ? { "--reveal-duration": `${duration}ms` } : {}),
+                ...style,
+            }}
             {...props}
         >
             {children}

@@ -46,7 +46,7 @@ export default function Projects() {
                                 return (
                                     <li
                                         key={tech}
-                                        className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-surface/40 px-3 py-1.5 text-xs font-medium text-primary-alt"
+                                        className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-surface/40 px-3 py-1.5 text-xs font-medium text-primary-alt transition-transform duration-200 hover:-translate-y-1"
                                     >
                                         <span className="flex h-4 w-4 shrink-0 items-center justify-center text-primary">
                                             <Icon className="h-4 w-4" />

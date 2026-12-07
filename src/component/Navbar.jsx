@@ -91,7 +91,7 @@ export default function Navbar({ alert = false }) {
                 <div
                     className={`hidden items-center gap-3 transition-all duration-500 ease-out md:absolute md:right-8 md:top-1/2 md:flex md:-translate-y-1/2 ${
                         scrolled
-                            ? "pointer-events-none translate-x-10 opacity-0"
+                            ? "pointer-events-none translate-x-4 opacity-0"
                             : "translate-x-0 opacity-100"
                     }`}
                 >
