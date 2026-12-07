@@ -13,12 +13,12 @@ export default function Skills() {
                         key={group.title}
                         as="article"
                         delay={index * 90}
-                        className="rounded-2xl border border-border/70 bg-card-gradient p-5 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_0_36px_rgba(34,197,94,0.26)] sm:p-6"
+                        className="rounded-2xl border border-border/70 bg-card-gradient p-5 text-center hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_0_36px_rgba(34,197,94,0.26)] sm:p-6 sm:text-left"
                     >
                         <h3 className="font-display text-lg font-semibold text-natural">
                             {group.title}
                         </h3>
-                        <ul className="mt-4 flex flex-wrap gap-2">
+                        <ul className="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">
                             {group.items.map((skill) => {
                                 const Icon = getToolIcon(skill) || Code2
 

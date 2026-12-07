@@ -14,8 +14,8 @@ export default function Education() {
     return (
         <Section id="education" title="Education & learning">
             <div className="grid gap-4 lg:grid-cols-2">
-                <Reveal as="article" className="rounded-3xl border border-border/70 bg-card-gradient p-5 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_0_40px_rgba(34,197,94,0.26)] sm:p-7">
-                    <div className="flex items-center gap-3">
+                <Reveal as="article" className="rounded-3xl border border-border/70 bg-card-gradient p-5 text-center hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_0_40px_rgba(34,197,94,0.26)] sm:p-7 sm:text-left">
+                    <div className="flex flex-col items-center gap-3 sm:flex-row">
                         <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-border/70 bg-surface/50 text-primary-alt">
                             <GraduationCap size={20} aria-hidden="true" />
                         </span>
@@ -50,8 +50,8 @@ export default function Education() {
                     </div>
                 </Reveal>
 
-                <Reveal as="article" delay={100} className="rounded-3xl border border-border/70 bg-card-gradient p-5 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_0_40px_rgba(34,197,94,0.26)] sm:p-7">
-                    <div className="flex items-center gap-3">
+                <Reveal as="article" delay={100} className="rounded-3xl border border-border/70 bg-card-gradient p-5 text-center hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_0_40px_rgba(34,197,94,0.26)] sm:p-7 sm:text-left">
+                    <div className="flex flex-col items-center gap-3 sm:flex-row">
                         <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-border/70 bg-surface/50 text-primary-alt">
                             <BookOpen size={20} aria-hidden="true" />
                         </span>
@@ -72,7 +72,7 @@ export default function Education() {
                                     <p className="text-sm font-medium text-natural">
                                         {item.title}
                                     </p>
-                                    <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
+                                    <div className="mt-1 flex flex-col items-center gap-1 text-sm sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-3 sm:gap-y-1">
                                         <span className="text-subtitle">
                                             {item.detail}
                                         </span>
@@ -81,7 +81,7 @@ export default function Education() {
                                                 href={item.link.href}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="ml-auto inline-flex min-h-11 items-center gap-1.5 font-medium text-primary transition hover:text-primary-alt"
+                                                className="inline-flex min-h-11 items-center gap-1.5 font-medium text-primary transition hover:text-primary-alt sm:ml-auto"
                                             >
                                                 {item.link.label}
                                                 <Icon

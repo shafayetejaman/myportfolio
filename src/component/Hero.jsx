@@ -21,7 +21,6 @@ export default function Hero({ coreAlert = false, onAlertChange }) {
     const [orbitReady, setOrbitReady] = useState(false)
     const [resumeBtnReady, setResumeBtnReady] = useState(false)
     const [typewriterReady, setTypewriterReady] = useState(false)
-    const orbitTimerRef = useRef(null)
     const resumeBtnTimerRef = useRef(null)
     const typewriterTimerRef = useRef(null)
 
@@ -44,18 +43,18 @@ export default function Hero({ coreAlert = false, onAlertChange }) {
 
     useEffect(() => {
         return () => {
-            if (orbitTimerRef.current) clearTimeout(orbitTimerRef.current)
             if (resumeBtnTimerRef.current) clearTimeout(resumeBtnTimerRef.current)
             if (typewriterTimerRef.current) clearTimeout(typewriterTimerRef.current)
         }
     }, [])
 
-    const handleLeftReady = () => {
-        if (orbitReady || orbitTimerRef.current) return
-        orbitTimerRef.current = setTimeout(() => {
+    useEffect(() => {
+        const timer = window.setTimeout(() => {
             setOrbitReady(true)
-        }, ORBIT_START_DELAY)
-    }
+        }, 100)
+
+        return () => window.clearTimeout(timer)
+    }, [])
 
     const handleOrbitComplete = () => {
         // Let the finished globe settle for a moment before showing the button.
@@ -78,37 +77,39 @@ export default function Hero({ coreAlert = false, onAlertChange }) {
         <section
             id="about"
             aria-labelledby="about-title"
-            className={`hero-section relative scroll-mt-24 overflow-hidden pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-36 ${coreAlert ? "hero-alert" : ""}`}
+            className={`hero-section relative scroll-mt-24 overflow-hidden pb-16 pt-14 sm:pt-28 lg:pb-24 lg:pt-36 ${coreAlert ? "hero-alert" : ""}`}
         >
             <div
                 aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-[-140px] h-[980px] w-[1500px] max-w-[160vw] -translate-x-1/2 bg-hero-glow"
+                className="hero-ambient pointer-events-none absolute left-1/2 top-[-100px] h-[720px] w-[1500px] max-w-[160vw] -translate-x-1/2 bg-hero-glow sm:top-[-140px] sm:h-[980px]"
             />
 
-            <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-6">
-                <Reveal onVisible={handleLeftReady} className="min-w-0 transform-gpu">
-                    <p className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary sm:text-sm">
-                        <span
-                            aria-hidden="true"
-                            className="h-px w-8 bg-primary"
-                        />
-                        {profile.role}
-                    </p>
+            <div className="relative mx-auto grid w-full max-w-6xl items-center gap-5 px-5 sm:px-8 sm:gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-6">
+                <Reveal className="order-2 min-w-0 transform-gpu lg:order-none">
+                    <div className="flex flex-col">
+                        <p className="order-2 mt-4 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary sm:order-none sm:mt-0 sm:text-sm">
+                            <span
+                                aria-hidden="true"
+                                className="h-px w-8 bg-primary"
+                            />
+                            {profile.role}
+                        </p>
 
-                    <h1
-                        id="about-title"
-                        className="mt-5 max-w-2xl font-display text-[46px] font-semibold leading-[0.98] tracking-[-0.04em] sm:text-6xl lg:text-[76px]"
-                    >
-                        <span className="inline-block bg-name-gradient bg-clip-text text-transparent">
-                            {profile.name}
-                        </span>
-                    </h1>
+                        <h1
+                            id="about-title"
+                            className="order-1 mt-0 max-w-2xl font-display text-[46px] font-semibold leading-[0.98] tracking-[-0.04em] sm:order-none sm:mt-5 sm:text-6xl lg:text-[76px]"
+                        >
+                            <span className="inline-block bg-[linear-gradient(180deg,rgb(var(--name-4))_0%,rgb(var(--name-3))_35%,rgb(var(--name-2))_68%,rgb(var(--name-1))_100%)] bg-clip-text text-transparent opacity-80 brightness-90 sm:bg-name-gradient sm:opacity-100 sm:brightness-100">
+                                {profile.name}
+                            </span>
+                        </h1>
+                    </div>
 
                     <p className="mt-7 max-w-xl text-lg leading-8 text-subtitle sm:text-xl">
                         {profile.intro}
                     </p>
 
-                    <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-start">
                         <Button
                             href="#projects"
                             variant="outline"
@@ -154,10 +155,10 @@ export default function Hero({ coreAlert = false, onAlertChange }) {
                         </Button>
                     </div>
 
-                    <ProfileLinks variant="text" className="mt-6" />
+                    <ProfileLinks variant="text" className="mt-6 justify-center sm:justify-start" />
                 </Reveal>
 
-                <div className="min-w-0 flex w-full justify-center overflow-x-clip lg:justify-end">
+                <div className="relative order-1 -mt-6 min-w-0 flex w-full justify-center sm:mt-0 lg:order-none lg:justify-end">
                     <Orbit
                         active={orbitReady}
                         onComplete={handleOrbitComplete}

@@ -9,6 +9,7 @@ export const experience = [
                 icon: "fingerprint",
                 description:
                     "Python and Qt desktop application with a modular architecture that supports multiple hardware brands.",
+                tools: ["Python", "PySide6", "Laravel"],
             },
             {
                 title: "Digital e-paper for Nikhad Khobor",
@@ -19,6 +20,7 @@ export const experience = [
                     label: "View e-paper",
                     href: "https://www.nikhadkhobor.com/e-paper",
                 },
+                tools: ["Python", "Django", "React", "TypeScript", "MySQL"],
             },
             {
                 title: "AI chatbot",
@@ -30,6 +32,7 @@ export const experience = [
                     label: "View chatbot",
                     href: "https://test.iconisl.com",
                 },
+                tools: ["Laravel", "React", "TypeScript"],
             },
         ],
     },

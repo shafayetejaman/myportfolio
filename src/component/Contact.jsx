@@ -27,7 +27,7 @@ export default function Contact() {
         >
             <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
                 <Reveal className="relative overflow-hidden rounded-3xl border border-border/70 bg-contact-gradient p-6 shadow-glow sm:p-10 lg:p-14">
-                    <div className="relative flex flex-col gap-9 lg:flex-row lg:items-end lg:justify-between">
+                    <div className="relative flex flex-col items-center gap-9 text-center lg:flex-row lg:items-end lg:justify-between lg:text-left">
                         <div className="max-w-xl">
                             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-alt">
                                 Contact
@@ -43,20 +43,20 @@ export default function Contact() {
                             </p>
                         </div>
 
-                        <div className="flex flex-col gap-3">
+                        <div className="flex w-full flex-col items-center gap-3 sm:w-auto lg:items-end">
                             <Button
                                 href={`mailto:${profile.email}`}
                                 variant="outline"
-                                className="w-full sm:w-auto !bg-primary-alt/[0.16] backdrop-blur-md !border-primary/55 text-primary-alt"
+                                className="w-full max-w-full px-4 text-xs sm:w-auto sm:px-6 sm:text-sm !bg-primary-alt/[0.16] backdrop-blur-md !border-primary/55 text-primary-alt"
                             >
-                                <Mail size={18} aria-hidden="true" />
-                                {profile.email}
+                                <Mail size={18} aria-hidden="true" className="shrink-0" />
+                                <span className="min-w-0 break-all">{profile.email}</span>
                             </Button>
                             <a
                                 href={profile.whatsapp}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex min-h-11 w-fit items-center gap-2 rounded-full border border-border/70 bg-background/30 px-4 py-2 text-sm font-medium text-subtitle transition duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-surface/50 hover:text-primary-alt sm:ml-auto"
+                                className="flex min-h-11 w-fit items-center gap-2 rounded-full border border-border/70 bg-background/30 px-4 py-2 text-sm font-medium text-subtitle transition duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-surface/50 hover:text-primary-alt lg:ml-auto"
                                 aria-label={`Chat on WhatsApp: ${profile.phoneDisplay}`}
                             >
                                 <WhatsAppIcon />

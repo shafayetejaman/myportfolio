@@ -6,6 +6,7 @@ const Reveal = forwardRef(function Reveal(
         className = "",
         delay = 0,
         threshold = 0.15,
+        rootMargin = "0px 0px -14% 0px",
         once = true,
         onVisible,
         children,
@@ -43,12 +44,12 @@ const Reveal = forwardRef(function Reveal(
                     setVisible(false)
                 }
             },
-            { threshold, rootMargin: "0px 0px -8% 0px" }
+            { threshold, rootMargin }
         )
 
         observer.observe(node)
         return () => observer.disconnect()
-    }, [once, onVisible, threshold])
+    }, [once, onVisible, rootMargin, threshold])
 
     return (
         <Tag

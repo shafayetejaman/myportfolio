@@ -29,19 +29,12 @@ export default function CountUp({
 
         let timeout = 0
         let frame = 0
-        let running = false
-
-        const stop = () => {
-            running = false
-            window.clearTimeout(timeout)
-            window.cancelAnimationFrame(frame)
-            setDisplay(`0${suffix}`)
-        }
+        let started = false
 
         const start = () => {
-            if (running) return
-            running = true
-            setDisplay(`0${suffix}`)
+            if (started) return
+            started = true
+            startObserver.disconnect()
 
             timeout = window.setTimeout(() => {
                 const startedAt = performance.now()
@@ -60,7 +53,6 @@ export default function CountUp({
                         frame = window.requestAnimationFrame(step)
                     } else {
                         setDisplay(value)
-                        running = false
                     }
                 }
 
@@ -75,19 +67,10 @@ export default function CountUp({
             { threshold: 0, rootMargin: "-25% 0px -25% 0px" }
         )
 
-        const resetObserver = new IntersectionObserver(
-            ([entry]) => {
-                if (!entry.isIntersecting) stop()
-            },
-            { threshold: 0 }
-        )
-
         startObserver.observe(node)
-        resetObserver.observe(node)
 
         return () => {
             startObserver.disconnect()
-            resetObserver.disconnect()
             window.clearTimeout(timeout)
             window.cancelAnimationFrame(frame)
         }

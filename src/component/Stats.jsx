@@ -19,7 +19,7 @@ export default function Stats({ alert = false }) {
                             key={stat.label}
                             as="article"
                             delay={index * CARD_STAGGER}
-                            className="reveal-up stat-card rounded-2xl border border-border/70 bg-card-gradient p-4 hover:-translate-y-1.5 hover:border-primary/50 sm:p-5"
+                            className="reveal-up stat-card rounded-2xl border border-border/70 bg-card-gradient p-4 text-center hover:-translate-y-1.5 hover:border-primary/50 sm:p-5 sm:text-left"
                         >
                             <p className="font-display text-3xl font-semibold tracking-tight text-natural tabular-nums sm:text-4xl">
                                 <CountUp
@@ -39,12 +39,12 @@ export default function Stats({ alert = false }) {
 
                 <Reveal
                     delay={stats.length * CARD_STAGGER}
-                    className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border border-border/50 bg-surface/20 px-4 py-3 sm:px-5"
+                    className="mt-4 flex flex-col items-center gap-y-2 rounded-2xl border border-border/50 bg-surface/20 px-4 py-3 text-center sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-1 sm:px-5 sm:text-left"
                 >
                     <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
                         Profiles
                     </p>
-                    <ul className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:justify-start">
                         {problemSolvingProfiles.map((profile) => (
                             <li key={profile.label}>
                                 <a

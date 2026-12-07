@@ -1,11 +1,13 @@
 import {
     Bot,
     BriefcaseBusiness,
+    Code2,
     ExternalLink,
     Fingerprint,
     Newspaper,
 } from "lucide-react"
 import { experience } from "../data/experience"
+import { getToolIcon } from "./TechIcons"
 import Reveal from "./ui/Reveal"
 import Section from "./ui/Section"
 
@@ -27,8 +29,8 @@ export default function Experience() {
                         delay={jobIndex * 100}
                         className="rounded-3xl border border-border/70 bg-card-gradient p-5 hover:-translate-y-1.5 hover:border-primary/45 hover:shadow-[0_0_45px_rgba(34,197,94,0.24)] sm:p-7 lg:p-8"
                     >
-                        <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-                            <div className="flex items-start gap-4">
+                        <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:items-start sm:justify-between sm:text-left">
+                            <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
                                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-border/70 bg-surface/50 text-primary-alt">
                                     <BriefcaseBusiness
                                         size={20}
@@ -58,7 +60,7 @@ export default function Experience() {
                                         key={project.title}
                                         as="article"
                                         delay={120 + index * 90}
-                                        className="flex h-full flex-col rounded-2xl border border-border/60 bg-background/45 p-5 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_0_28px_rgba(34,197,94,0.2)]"
+                                        className="flex h-full flex-col items-center rounded-2xl border border-border/60 bg-background/45 p-5 text-center hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_0_28px_rgba(34,197,94,0.2)] sm:items-start sm:text-left"
                                     >
                                         <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-border/60 bg-surface/40 text-primary-alt">
                                             <Icon
@@ -73,12 +75,36 @@ export default function Experience() {
                                             {project.description}
                                         </p>
 
+                                        {project.tools?.length ? (
+                                            <ul
+                                                className="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start"
+                                                aria-label="Tools used"
+                                            >
+                                                {project.tools.map((tool) => {
+                                                    const ToolIcon =
+                                                        getToolIcon(tool) || Code2
+
+                                                    return (
+                                                        <li
+                                                            key={tool}
+                                                            className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-surface/35 px-2.5 py-1 text-[11px] font-medium text-primary-alt"
+                                                        >
+                                                            <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center text-primary">
+                                                                <ToolIcon className="h-3.5 w-3.5" />
+                                                            </span>
+                                                            <span>{tool}</span>
+                                                        </li>
+                                                    )
+                                                })}
+                                            </ul>
+                                        ) : null}
+
                                         {project.link && (
                                             <a
                                                 href={project.link.href}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="mt-auto flex min-h-11 items-center gap-1.5 pt-4 text-sm font-medium text-primary transition hover:text-primary-alt"
+                                                className="mt-auto flex min-h-11 items-center justify-center gap-1.5 pt-4 text-sm font-medium text-primary transition hover:text-primary-alt sm:justify-start"
                                             >
                                                 {project.link.label}
                                                 <ExternalLink

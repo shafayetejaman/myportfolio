@@ -26,7 +26,7 @@ export default function Projects() {
                         key={project.title}
                         as="article"
                         delay={index * 100}
-                        className="flex h-full flex-col rounded-3xl border border-border/70 bg-card-gradient p-5 hover:-translate-y-2 hover:border-primary/50 hover:shadow-[0_0_45px_rgba(34,197,94,0.3)] sm:p-7"
+                        className="flex h-full flex-col items-center rounded-3xl border border-border/70 bg-card-gradient p-5 text-center hover:-translate-y-2 hover:border-primary/50 hover:shadow-[0_0_45px_rgba(34,197,94,0.3)] sm:items-start sm:p-7 sm:text-left"
                     >
                         <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-border/70 bg-surface/50 text-primary-alt">
                             <ProjectIcon size={20} aria-hidden="true" />
@@ -39,7 +39,7 @@ export default function Projects() {
                             {project.description}
                         </p>
 
-                        <ul className="mt-5 flex flex-wrap gap-2">
+                        <ul className="mt-5 flex flex-wrap justify-center gap-2 sm:justify-start">
                             {project.tech.map((tech) => {
                                 const Icon = getToolIcon(tech) || Wrench
 
@@ -57,7 +57,7 @@ export default function Projects() {
                             })}
                         </ul>
 
-                        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-border/50 pt-4">
+                        <div className="mt-auto flex w-full flex-wrap items-center justify-center gap-x-5 gap-y-1 border-t border-border/50 pt-4 sm:justify-start">
                             {project.links.map((link) => {
                                 const Icon = icons[link.icon]
 

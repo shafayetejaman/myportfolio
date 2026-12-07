@@ -64,6 +64,25 @@
     box-shadow: inset 0 0 160px rgb(var(--color-primary) / 0.14);
 }
 
+/* The section-wide halo stays dark until the globe has powered up, then
+   blooms outward from its core so the light reads as caused by the globe.
+   `scale` is used instead of `transform` so the Tailwind -translate-x-1/2
+   centering survives the animation. */
+.hero-ambient {
+    opacity: 0;
+    scale: 0.6;
+    transform-origin: 50% 40%;
+    animation: hero-ambient-in 1600ms cubic-bezier(0.22, 1, 0.36, 1) 500ms
+        forwards;
+}
+
+@keyframes hero-ambient-in {
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
 /* Navbar shade and the mobile menu drop-down. */
 .navbar-menu {
     background-color: rgb(0 0 0 / 0.95);
@@ -148,7 +167,9 @@ header.navbar-alert .navbar-menu {
         transform-style: preserve-3d;
         isolation: isolate;
         transform: translateZ(0);
-        contain: layout paint;
+        /* Layout-only containment: `paint` clipped the glow to the scene box,
+           which showed up as a hard-edged rectangle on mobile. */
+        contain: layout;
     }
 
     .orbit-glow {
@@ -157,6 +178,12 @@ header.navbar-alert .navbar-menu {
 
     .orbit-scene.is-active .orbit-glow {
         animation: orbit-glow-in 900ms ease-out 450ms forwards;
+    }
+
+    @media (max-width: 1023px) {
+        .orbit-scene.is-active .orbit-glow {
+            animation: orbit-glow-in-mobile 700ms ease-out 0ms forwards;
+        }
     }
 
     .orbit-ring {
@@ -476,15 +503,27 @@ header.navbar-alert .navbar-menu {
         }
     }
 
+    /* Keep the -50%/-50% centering in the keyframes: the animated `transform`
+       replaces the one set by Tailwind's translate utilities, so omitting it
+       pushed the glow off-centre (towards the bottom-right). */
     @keyframes orbit-glow-in {
-
-
         from {
             opacity: 0;
-            transform: translate(-50%, -50%) scale(0.7);
+            transform: translate(-50%, -50%) scale(0.85);
         }
         to {
             opacity: 0.72;
+            transform: translate(-50%, -50%) scale(1);
+        }
+    }
+
+    @keyframes orbit-glow-in-mobile {
+        from {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.9);
+        }
+        to {
+            opacity: 1;
             transform: translate(-50%, -50%) scale(1);
         }
     }
@@ -637,11 +676,75 @@ header.navbar-alert .navbar-menu {
     .orbit-scene {
         --orbit-scale: 0.64;
     }
+
+    .orbit-core {
+        width: 60px;
+        height: 60px;
+    }
+
+    .orbit-core-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .orbit-counter {
+        left: -17px;
+        top: -17px;
+        width: 34px;
+        height: 34px;
+    }
+
+    .orbit-billboard {
+        width: 34px;
+        height: 34px;
+    }
+
+    .orbit-badge {
+        width: 34px;
+        height: 34px;
+    }
+
+    .orbit-badge svg {
+        width: 19px;
+        height: 19px;
+    }
 }
 
 @media (min-width: 480px) and (max-width: 639px) {
     .orbit-scene {
         --orbit-scale: 0.8;
+    }
+
+    .orbit-core {
+        width: 68px;
+        height: 68px;
+    }
+
+    .orbit-core-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .orbit-counter {
+        left: -19px;
+        top: -19px;
+        width: 38px;
+        height: 38px;
+    }
+
+    .orbit-billboard {
+        width: 38px;
+        height: 38px;
+    }
+
+    .orbit-badge {
+        width: 38px;
+        height: 38px;
+    }
+
+    .orbit-badge svg {
+        width: 21px;
+        height: 21px;
     }
 }
 
@@ -667,6 +770,12 @@ header.navbar-alert .navbar-menu {
         animation: none;
         opacity: 1;
         transform: none;
+    }
+
+    .hero-ambient {
+        animation: none;
+        opacity: 1;
+        scale: 1;
     }
 
     .typewriter {
