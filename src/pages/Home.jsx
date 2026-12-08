@@ -9,12 +9,14 @@ import Education from "../component/Education"
 import Contact from "../component/Contact"
 import Footer from "../component/Footer"
 import ScrollIndicator from "../component/ScrollIndicator"
+import CustomCursor from "../component/CustomCursor"
 
 export default function Home() {
     const [coreAlert, setCoreAlert] = useState(false)
 
     return (
         <div className="min-h-screen bg-background">
+            <CustomCursor />
             <a
                 href="#main-content"
                 className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-primary focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-background"
