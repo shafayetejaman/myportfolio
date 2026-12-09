@@ -1,6 +1,7 @@
 import { Mail } from "lucide-react"
 import { contact } from "../data/contact"
 import { profile } from "../data/profile"
+import { usePowerCableCard } from "./powerCableContext"
 import Button from "./ui/Button"
 import Reveal from "./ui/Reveal"
 
@@ -19,6 +20,8 @@ function WhatsAppIcon({ size = 18 }) {
 }
 
 export default function Contact() {
+    const contactCard = usePowerCableCard(2)
+
     return (
         <section
             id="contact"
@@ -26,7 +29,13 @@ export default function Contact() {
             className="scroll-mt-24 pb-16 pt-16 sm:pt-20 lg:pb-24"
         >
             <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-                <Reveal className="relative overflow-hidden rounded-3xl border border-border/70 bg-contact-gradient p-6 shadow-glow sm:p-10 lg:p-14">
+                <Reveal
+                    data-cable-anchor="0.5"
+                    ready={contactCard.ready}
+                    revealOnReady={contactCard.revealOnReady}
+                    onVisible={contactCard.onVisible}
+                    className="relative overflow-hidden rounded-3xl border border-border/70 bg-contact-gradient p-6 shadow-glow sm:p-10 lg:p-14"
+                >
                     <div className="relative flex flex-col items-center gap-9 text-center lg:flex-row lg:items-end lg:justify-between lg:text-left">
                         <div className="max-w-xl">
                             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-alt">
@@ -49,8 +58,14 @@ export default function Contact() {
                                 variant="outline"
                                 className="w-full max-w-full px-4 text-xs sm:w-auto sm:px-6 sm:text-sm !bg-primary-alt/[0.16] backdrop-blur-md !border-primary/55 text-primary-alt"
                             >
-                                <Mail size={18} aria-hidden="true" className="shrink-0" />
-                                <span className="min-w-0 break-all">{profile.email}</span>
+                                <Mail
+                                    size={18}
+                                    aria-hidden="true"
+                                    className="shrink-0"
+                                />
+                                <span className="min-w-0 break-all">
+                                    {profile.email}
+                                </span>
                             </Button>
                             <a
                                 href={profile.whatsapp}

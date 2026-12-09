@@ -10,6 +10,7 @@ import { experience } from "../data/experience"
 import { getToolIcon } from "./TechIcons"
 import Reveal from "./ui/Reveal"
 import Section from "./ui/Section"
+import Typewriter from "./ui/Typewriter"
 
 const icons = {
     biometric: Fingerprint,
@@ -82,9 +83,11 @@ export default function Experience() {
                                         <h4 className="mt-4 font-display text-base font-semibold text-natural">
                                             {project.title}
                                         </h4>
-                                        <p className="mt-2 text-sm leading-6 text-subtitle">
-                                            {project.description}
-                                        </p>
+                                        <Typewriter
+                                            text={project.description}
+                                            className="mt-2 text-sm leading-6 text-subtitle"
+                                            delay={index * 700 + 450}
+                                        />
 
                                         {project.tools?.length ? (
                                             <ul

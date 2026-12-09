@@ -1,5 +1,6 @@
 import { BookOpen, ExternalLink, Github, GraduationCap } from "lucide-react"
 import { education } from "../data/education"
+import { usePowerCableCard } from "./powerCableContext"
 import Reveal from "./ui/Reveal"
 import Section from "./ui/Section"
 
@@ -10,11 +11,20 @@ const icons = {
 
 export default function Education() {
     const { degree, learning } = education
+    const degreeCard = usePowerCableCard(0)
+    const learningCard = usePowerCableCard(1)
 
     return (
         <Section id="education" title="Education & learning">
-            <div className="grid gap-4 lg:grid-cols-2">
-                <Reveal as="article" className="rounded-3xl border border-border/70 bg-card-gradient p-5 text-center hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_0_40px_rgba(34,197,94,0.26)] sm:p-7 sm:text-left">
+            <div className="flex flex-col gap-4 lg:gap-16">
+                <Reveal
+                    as="article"
+                    data-cable-anchor="0.5"
+                    ready={degreeCard.ready}
+                    revealOnReady={degreeCard.revealOnReady}
+                    onVisible={degreeCard.onVisible}
+                    className="rounded-3xl border border-border/70 bg-card-gradient p-5 text-center hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_0_40px_rgba(34,197,94,0.26)] sm:p-7 sm:text-left lg:w-1/2 lg:self-start"
+                >
                     <div className="flex flex-col items-center gap-3 sm:flex-row">
                         <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-border/70 bg-surface/50 text-primary-alt">
                             <GraduationCap size={20} aria-hidden="true" />
@@ -38,11 +48,16 @@ export default function Education() {
                             </span>
                         </p>
                         <p className="text-sm text-subtitle">
-                            <span className="font-medium text-subtitle/90">CGPA</span>{" "}
+                            <span className="font-medium text-subtitle/90">
+                                CGPA
+                            </span>{" "}
                             <span className="font-display text-xl font-semibold text-primary">
                                 {degree.cgpa}
                             </span>
-                            <span className="text-subtitle"> / {degree.cgpaScale}</span>
+                            <span className="text-subtitle">
+                                {" "}
+                                / {degree.cgpaScale}
+                            </span>
                             <span className="ml-2 text-subtitle/80">
                                 ({degree.cgpaNote})
                             </span>
@@ -50,7 +65,14 @@ export default function Education() {
                     </div>
                 </Reveal>
 
-                <Reveal as="article" delay={100} className="rounded-3xl border border-border/70 bg-card-gradient p-5 text-center hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_0_40px_rgba(34,197,94,0.26)] sm:p-7 sm:text-left">
+                <Reveal
+                    as="article"
+                    data-cable-anchor="0.3,0.7"
+                    ready={learningCard.ready}
+                    revealOnReady={learningCard.revealOnReady}
+                    onVisible={learningCard.onVisible}
+                    className="rounded-3xl border border-border/70 bg-card-gradient p-5 text-center hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_0_40px_rgba(34,197,94,0.26)] sm:p-7 sm:text-left lg:w-1/2 lg:self-end"
+                >
                     <div className="flex flex-col items-center gap-3 sm:flex-row">
                         <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-border/70 bg-surface/50 text-primary-alt">
                             <BookOpen size={20} aria-hidden="true" />
@@ -62,7 +84,9 @@ export default function Education() {
 
                     <ul className="mt-5">
                         {learning.items.map((item) => {
-                            const Icon = item.link ? icons[item.link.icon] : null
+                            const Icon = item.link
+                                ? icons[item.link.icon]
+                                : null
 
                             return (
                                 <li

@@ -10,6 +10,7 @@ import Contact from "../component/Contact"
 import Footer from "../component/Footer"
 import ScrollIndicator from "../component/ScrollIndicator"
 import CustomCursor from "../component/CustomCursor"
+import PowerCable from "../component/PowerCable"
 
 export default function Home() {
     const [coreAlert, setCoreAlert] = useState(false)
@@ -33,8 +34,10 @@ export default function Home() {
                 <Experience />
                 <Projects />
                 <Skills />
-                <Education />
-                <Contact />
+                <PowerCable>
+                    <Education />
+                    <Contact />
+                </PowerCable>
             </main>
 
             <Footer />

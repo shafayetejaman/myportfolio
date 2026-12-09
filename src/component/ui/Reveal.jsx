@@ -9,6 +9,8 @@ const Reveal = forwardRef(function Reveal(
         threshold = 0.15,
         rootMargin = "0px 0px -14% 0px",
         once = true,
+        ready = true,
+        revealOnReady = false,
         onVisible,
         children,
         style,
@@ -17,7 +19,16 @@ const Reveal = forwardRef(function Reveal(
     forwardedRef
 ) {
     const localRef = useRef(null)
-    const [visible, setVisible] = useState(false)
+    const [intersecting, setIntersecting] = useState(false)
+    const onVisibleRef = useRef(onVisible)
+    onVisibleRef.current = onVisible
+    const firedRef = useRef(false)
+
+    // `ready` lets a parent hold a card back even though it is already in the
+    // viewport (used by PowerCable to sequence cards after their cable).
+    // `revealOnReady` lets a gated card appear the moment it unlocks, without
+    // waiting to scroll into view.
+    const visible = ready && (intersecting || revealOnReady)
 
     const setRef = (node) => {
         localRef.current = node
@@ -30,19 +41,17 @@ const Reveal = forwardRef(function Reveal(
         if (!node) return
 
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            setVisible(true)
-            onVisible?.()
+            setIntersecting(true)
             return
         }
 
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
-                    setVisible(true)
-                    onVisible?.()
+                    setIntersecting(true)
                     if (once) observer.unobserve(node)
                 } else if (!once) {
-                    setVisible(false)
+                    setIntersecting(false)
                 }
             },
             { threshold, rootMargin }
@@ -50,7 +59,18 @@ const Reveal = forwardRef(function Reveal(
 
         observer.observe(node)
         return () => observer.disconnect()
-    }, [once, onVisible, rootMargin, threshold])
+    }, [once, rootMargin, threshold])
+
+    // Fire `onVisible` only once the card is actually shown, so a gated card
+    // doesn't start the next cable before it has appeared.
+    useEffect(() => {
+        if (visible && !firedRef.current) {
+            firedRef.current = true
+            onVisibleRef.current?.()
+        } else if (!visible && !once) {
+            firedRef.current = false
+        }
+    }, [visible, once])
 
     return (
         <Tag

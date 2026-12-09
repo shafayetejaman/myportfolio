@@ -26,11 +26,7 @@
    below with no visible seam. */
 .hero-section {
     background-color: rgb(3 8 5);
-    background-image: linear-gradient(
-        180deg,
-        transparent 55%,
-        #000000 100%
-    );
+    background-image: linear-gradient(180deg, transparent 55%, #000000 100%);
     box-shadow: inset 0 0 140px rgb(var(--color-primary) / 0.05);
     transition:
         background-color 350ms ease,
@@ -272,7 +268,8 @@ header.navbar-alert .navbar-menu {
     .orbit-billboard {
         width: 44px;
         height: 44px;
-        transform: rotateX(calc(-1 * var(--tilt))) rotateY(calc(-1 * var(--yaw)));
+        transform: rotateX(calc(-1 * var(--tilt)))
+            rotateY(calc(-1 * var(--yaw)));
         transform-style: preserve-3d;
     }
 
@@ -387,12 +384,12 @@ header.navbar-alert .navbar-menu {
         translate: -18px 22px;
         scale: 0.98;
         transition:
-            opacity var(--reveal-duration, 700ms)
-                cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+            opacity var(--reveal-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1)
+                var(--reveal-delay, 0ms),
             translate var(--reveal-duration, 700ms)
                 cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-            scale var(--reveal-duration, 700ms)
-                cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+            scale var(--reveal-duration, 700ms) cubic-bezier(0.22, 1, 0.36, 1)
+                var(--reveal-delay, 0ms),
             transform 280ms ease 0ms,
             box-shadow 280ms ease 0ms,
             border-color 280ms ease 0ms;
@@ -403,6 +400,93 @@ header.navbar-alert .navbar-menu {
         opacity: 1;
         translate: 0 0;
         scale: 1;
+    }
+
+    /* Character-by-character text used by the Experience and Projects
+       descriptions. Untyped characters stay in the layout but are
+       transparent, so the paragraph reserves its final height and never
+       reflows while it types. The caret is an absolutely positioned child
+       of the next untyped character, so it tracks the cursor without
+       shifting any text. */
+    .typewriter-char {
+        position: relative;
+        color: transparent;
+    }
+
+    .typewriter-char.is-typed {
+        color: inherit;
+    }
+
+    .typewriter-caret {
+        position: absolute;
+        left: 0;
+        top: 0.15em;
+        width: 2px;
+        height: 1em;
+        background-color: rgb(var(--color-primary-alt));
+        box-shadow: 0 0 6px rgb(var(--color-primary) / 0.8);
+        animation: typewriter-caret-blink 900ms step-end infinite;
+    }
+
+    @keyframes typewriter-caret-blink {
+        0%,
+        49% {
+            opacity: 1;
+        }
+        50%,
+        100% {
+            opacity: 0;
+        }
+    }
+
+    /* Decorative power lines behind the Education and Contact cards. The
+       mask path draws each one on first paint; only the glowing inner
+       conductor and its travelling pulses are visible. */
+    .cable-path {
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .cable-stripe {
+        stroke: rgb(var(--color-primary));
+        stroke-width: 2.5;
+        opacity: 0.9;
+        filter: drop-shadow(0 0 5px rgb(var(--color-primary) / 0.8));
+    }
+
+    .cable-flow {
+        stroke: rgb(var(--glow-1));
+        stroke-width: 3.2;
+        opacity: 0.9;
+        stroke-dasharray: 0.7 6;
+        filter: drop-shadow(0 0 6px rgb(var(--color-primary) / 0.9));
+        animation: cable-flow 2.4s linear infinite;
+    }
+
+    .cable-mask-line {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 26;
+        stroke-linecap: round;
+        stroke-dasharray: 100;
+        stroke-dashoffset: 100;
+    }
+
+    .cable-mask-line.is-active {
+        animation: cable-draw 1.6s cubic-bezier(0.22, 1, 0.36, 1) 200ms forwards;
+    }
+
+    @keyframes cable-draw {
+        to {
+            stroke-dashoffset: 0;
+        }
+    }
+
+    @keyframes cable-flow {
+        to {
+            stroke-dashoffset: -6.7;
+        }
     }
 
     /* Stat cards rise straight up (no sideways drift) as they reveal. */
@@ -827,6 +911,23 @@ header.navbar-alert .navbar-menu {
     .typewriter-caret {
         animation: none;
         border-right-color: transparent;
+    }
+
+    .typewriter-char {
+        color: inherit;
+    }
+
+    .cable-mask-line,
+    .cable-mask-line.is-active {
+        animation: none;
+        stroke-dashoffset: 0;
+    }
+
+    .cable-flow {
+        animation: none;
+        stroke-dasharray: none;
+        opacity: 0.35;
+        filter: none;
     }
 
     .orbit-glow,

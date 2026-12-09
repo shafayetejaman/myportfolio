@@ -3,6 +3,7 @@ import { projects } from "../data/projects"
 import { getToolIcon } from "./TechIcons"
 import Reveal from "./ui/Reveal"
 import Section from "./ui/Section"
+import Typewriter from "./ui/Typewriter"
 
 const icons = {
     external: ExternalLink,
@@ -35,9 +36,11 @@ export default function Projects() {
                         <h3 className="mt-5 font-display text-xl font-semibold text-natural sm:text-2xl">
                             {project.title}
                         </h3>
-                        <p className="mt-3 text-sm leading-6 text-subtitle">
-                            {project.description}
-                        </p>
+                        <Typewriter
+                            text={project.description}
+                            className="mt-3 text-sm leading-6 text-subtitle"
+                            delay={index * 300 + 250}
+                        />
 
                         <ul className="mt-5 flex flex-wrap justify-center gap-2 sm:justify-start">
                             {project.tech.map((tech) => {
