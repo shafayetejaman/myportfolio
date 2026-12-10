@@ -44,10 +44,10 @@ export default function Stats({ alert = false }) {
                                 key={stat.label}
                                 as="article"
                                 delay={index * CARD_STAGGER}
-                                className="reveal-up stat-card relative rounded-2xl border border-border/70 bg-card-gradient p-4 text-center hover:-translate-y-1.5 hover:border-primary/50 sm:p-5 sm:text-left"
+                                className="reveal-up stat-card rounded-2xl border border-border/70 bg-card-gradient p-4 text-center hover:-translate-y-1.5 hover:border-primary/50 sm:p-5"
                             >
                                 {icon ? (
-                                    <div className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary-alt sm:right-4 sm:top-4">
+                                    <div className="mx-auto mb-3 flex h-9 w-9 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary-alt">
                                         {isBrandIcon ? (
                                             <BrandIcon name={icon} />
                                         ) : (
@@ -66,10 +66,10 @@ export default function Stats({ alert = false }) {
                                         delay={index * CARD_STAGGER}
                                     />
                                 </p>
-                                <p className="mt-2 text-sm font-medium text-subtitle">
+                                <p className="mt-2 text-sm font-medium leading-snug text-subtitle">
                                     {stat.label}
                                 </p>
-                                <p className="mt-1 flex items-center justify-center gap-1 text-xs text-primary-alt sm:justify-start">
+                                <p className="mt-1 flex items-center justify-center gap-1 text-xs text-primary-alt">
                                     {isTopDetail ? (
                                         <ArrowUp
                                             size={12}
