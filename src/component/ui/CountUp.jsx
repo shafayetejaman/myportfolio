@@ -18,10 +18,10 @@ export default function CountUp({
     className = "",
 }) {
     const { target, suffix } = splitValue(value)
-    const ref = useRef(null)
+    const numberRef = useRef(null)
 
     useEffect(() => {
-        const node = ref.current
+        const node = numberRef.current
         if (!node || target === null) return
 
         let timeout = 0
@@ -47,12 +47,12 @@ export default function CountUp({
                     // Paint the number straight into the DOM. Going through
                     // state re-rendered the stat grid every frame, which
                     // competed with page animations and the custom cursor.
-                    node.textContent = `${current}${suffix}`
+                    node.textContent = String(current)
 
                     if (progress < 1) {
                         frame = window.requestAnimationFrame(step)
                     } else {
-                        node.textContent = value
+                        node.textContent = String(target)
                     }
                 }
 
@@ -74,11 +74,20 @@ export default function CountUp({
             window.clearTimeout(timeout)
             window.cancelAnimationFrame(frame)
         }
-    }, [target, suffix, duration, delay, value])
+    }, [target, duration, delay])
+
+    if (target === null) {
+        return <span className={className}>{value}</span>
+    }
 
     return (
-        <span ref={ref} className={className}>
-            {target === null ? value : `0${suffix}`}
+        <span className={className}>
+            <span ref={numberRef}>0</span>
+            {suffix ? (
+                <span className="ml-0.5 align-super text-[0.55em] font-semibold leading-none text-primary-alt">
+                    {suffix}
+                </span>
+            ) : null}
         </span>
     )
 }
