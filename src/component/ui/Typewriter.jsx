@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef } from "react"
 
 const prefersReducedMotion = () =>
     typeof window !== "undefined" &&
@@ -8,6 +8,11 @@ const prefersReducedMotion = () =>
 // text is always rendered (untyped characters are just transparent), so the
 // paragraph keeps its final size from the first frame and never reflows while
 // typing. A screen-reader copy carries the complete text.
+//
+// The per-character updates are applied straight to the DOM instead of going
+// through React state: a paragraph can have hundreds of character spans, and
+// re-rendering all of them for every keystroke made the whole page (including
+// the custom cursor) stutter while it typed.
 export default function Typewriter({
     text,
     as: Tag = "p",
@@ -17,21 +22,30 @@ export default function Typewriter({
 }) {
     const ref = useRef(null)
     const chars = Array.from(text)
-    const [typed, setTyped] = useState(() =>
-        prefersReducedMotion() ? chars.length : 0
-    )
+    const reduced = prefersReducedMotion()
 
     useEffect(() => {
         const node = ref.current
         if (!node || prefersReducedMotion()) return
 
+        const charEls = Array.from(node.querySelectorAll(".typewriter-char"))
+        if (!charEls.length) return
+
         let timer
         let started = false
 
-        const typeNext = (index) => {
-            if (index >= chars.length) return
+        const caret = document.createElement("span")
+        caret.className = "typewriter-caret"
+        charEls[0].appendChild(caret)
 
-            setTyped(index + 1)
+        const typeNext = (index) => {
+            if (index >= charEls.length) {
+                caret.remove()
+                return
+            }
+
+            if (index > 0) charEls[index - 1].classList.add("is-typed")
+            charEls[index].appendChild(caret)
 
             const char = chars[index]
             let wait = speed
@@ -56,6 +70,7 @@ export default function Typewriter({
         return () => {
             observer.disconnect()
             clearTimeout(timer)
+            caret.remove()
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [text, delay, speed])
@@ -68,13 +83,10 @@ export default function Typewriter({
                         <span
                             key={index}
                             className={`typewriter-char ${
-                                index < typed ? "is-typed" : ""
+                                reduced ? "is-typed" : ""
                             }`}
                         >
                             {char}
-                            {index === typed && typed < chars.length ? (
-                                <span className="typewriter-caret" />
-                            ) : null}
                         </span>
                     ))}
                 </span>

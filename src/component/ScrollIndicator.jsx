@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 const sections = [
     { id: "about", label: "About" },
@@ -15,18 +15,52 @@ const SHOW_AFTER_SCROLL = 320
 export default function ScrollIndicator() {
     const [activeId, setActiveId] = useState("about")
     const [visible, setVisible] = useState(false)
-    const [progress, setProgress] = useState(0)
+    const barRef = useRef(null)
 
+    // Coalesce scroll work into one rAF and paint the progress bar directly,
+    // so scrolling doesn't trigger a React render on every event while the
+    // custom cursor is also trying to animate.
     useEffect(() => {
-        const onScroll = () => {
-            setVisible(window.scrollY > SHOW_AFTER_SCROLL)
+        let frame = 0
+        let shown = false
+        let lastProgress = -1
+
+        const update = () => {
+            frame = 0
+
+            const nextVisible = window.scrollY > SHOW_AFTER_SCROLL
+            if (nextVisible !== shown) {
+                shown = nextVisible
+                setVisible(nextVisible)
+            }
+
             const doc = document.documentElement
             const max = doc.scrollHeight - window.innerHeight
-            setProgress(max > 0 ? Math.min((window.scrollY / max) * 100, 100) : 0)
+            const raw = max > 0 ? Math.min((window.scrollY / max) * 100, 100) : 0
+            // Quantise so sub-pixel scroll jitter doesn't touch the DOM.
+            const progress = Math.round(raw * 10) / 10
+
+            if (progress !== lastProgress) {
+                lastProgress = progress
+                if (barRef.current) {
+                    barRef.current.style.height = `${progress}%`
+                }
+            }
         }
-        onScroll()
+
+        const onScroll = () => {
+            if (frame) return
+            frame = requestAnimationFrame(update)
+        }
+
+        update()
         window.addEventListener("scroll", onScroll, { passive: true })
-        return () => window.removeEventListener("scroll", onScroll)
+        window.addEventListener("resize", onScroll, { passive: true })
+        return () => {
+            cancelAnimationFrame(frame)
+            window.removeEventListener("scroll", onScroll)
+            window.removeEventListener("resize", onScroll)
+        }
     }, [])
 
     useEffect(() => {
@@ -118,8 +152,8 @@ export default function ScrollIndicator() {
                     className="relative my-1 w-px rounded-full bg-border/40"
                 >
                     <span
+                        ref={barRef}
                         className="absolute left-0 top-0 w-full rounded-full bg-gradient-to-b from-primary to-primary-alt shadow-[0_0_10px_rgba(34,197,94,0.7)] transition-[height] duration-150"
-                        style={{ height: `${progress}%` }}
                     />
                 </div>
             </div>

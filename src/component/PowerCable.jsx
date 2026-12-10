@@ -76,6 +76,30 @@ export default function PowerCable({ children, className = "" }) {
         }
     }, [])
 
+    // Pause the infinite cable pulses while the section is off-screen. Their
+    // dash-offset + drop-shadow repaint runs every frame and otherwise keeps
+    // stealing frames from other animations (including the custom cursor).
+    useEffect(() => {
+        const root = rootRef.current
+        if (!root) return
+        if (typeof IntersectionObserver === "undefined") {
+            root.removeAttribute("data-cable-paused")
+            return
+        }
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                // Use an attribute React doesn't own, so later re-renders
+                // don't strip the paused state from the DOM.
+                root.toggleAttribute("data-cable-paused", !entry.isIntersecting)
+            },
+            { rootMargin: "200px 0px" }
+        )
+
+        observer.observe(root)
+        return () => observer.disconnect()
+    }, [])
+
     // If someone jumps straight to a later card (e.g. the navbar Contact
     // link) the earlier cards never enter view, so release the whole chain
     // instead of leaving the target hidden behind an unattended gate.
@@ -241,7 +265,11 @@ export default function PowerCable({ children, className = "" }) {
 
     return (
         <PowerCableContext.Provider value={contextValue}>
-            <div ref={rootRef} className={`relative isolate ${className}`}>
+            <div
+                ref={rootRef}
+                data-cable-paused=""
+                className={`power-cable relative isolate ${className}`}
+            >
                 {geometry ? (
                     <svg
                         aria-hidden="true"

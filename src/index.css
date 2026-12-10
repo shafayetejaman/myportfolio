@@ -290,8 +290,7 @@ header.navbar-alert .navbar-menu {
         box-shadow: 0 0 18px rgb(var(--color-primary) / 0.22);
         opacity: 0;
         transform: scale(0.2);
-        filter: blur(4px);
-        will-change: transform, opacity, filter;
+        will-change: transform, opacity;
     }
 
     .orbit-scene.is-active .orbit-badge {
@@ -319,7 +318,7 @@ header.navbar-alert .navbar-menu {
             inset 0 0 20px rgb(var(--color-primary) / 0.16);
         opacity: 0;
         filter: blur(6px);
-        will-change: transform, opacity, filter;
+        will-change: transform, opacity;
         transition:
             border-color 300ms ease,
             box-shadow 300ms ease;
@@ -393,7 +392,7 @@ header.navbar-alert .navbar-menu {
             transform 280ms ease 0ms,
             box-shadow 280ms ease 0ms,
             border-color 280ms ease 0ms;
-        will-change: opacity, translate, scale, transform;
+        will-change: opacity, translate, scale;
     }
 
     .reveal.is-visible {
@@ -462,6 +461,12 @@ header.navbar-alert .navbar-menu {
         stroke-dasharray: 0.7 6;
         filter: drop-shadow(0 0 6px rgb(var(--color-primary) / 0.9));
         animation: cable-flow 2.4s linear infinite;
+    }
+
+    /* The travelling pulses are pure decoration; stop repainting them while
+       the section is off-screen so they don't compete with other animations. */
+    .power-cable[data-cable-paused] .cable-flow {
+        animation-play-state: paused;
     }
 
     .cable-mask-line {
@@ -666,17 +671,14 @@ header.navbar-alert .navbar-menu {
         0% {
             opacity: 0;
             transform: scale(0.15);
-            filter: blur(6px);
         }
         70% {
             opacity: 1;
             transform: scale(1.08);
-            filter: blur(0);
         }
         100% {
             opacity: 1;
             transform: scale(1);
-            filter: blur(0);
         }
     }
 
@@ -1000,7 +1002,6 @@ body.has-custom-cursor * {
     height: 8px;
     margin-left: -4px;
     margin-top: -4px;
-    mix-blend-mode: screen;
 }
 
 .cursor-dot__center {
@@ -1038,11 +1039,18 @@ body.has-custom-cursor * {
     margin-left: -19px;
     margin-top: -19px;
     border-radius: 9999px;
-    transition:
-        opacity 180ms ease,
-        width 220ms cubic-bezier(0.22, 1, 0.36, 1),
-        height 220ms cubic-bezier(0.22, 1, 0.36, 1),
-        margin 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 180ms ease;
+}
+
+/* Animate the ring with transform (compositor-only) instead of
+   width/height/margin, which forced a layout pass every frame. */
+.cursor-ring__inner {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    transform: scale(1);
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
 }
 
 .cursor-ring__glow {
@@ -1060,10 +1068,11 @@ body.has-custom-cursor * {
         0 0 14px rgb(var(--color-primary) / 0.18),
         inset 0 0 12px rgb(var(--color-primary) / 0.12);
     transition:
-        transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
         border-color 180ms ease,
         background 180ms ease,
         box-shadow 180ms ease;
+    /* Own layer so shadow repaints don't re-rasterize the whole ring. */
+    will-change: transform;
 }
 
 /* Futuristic segmented arcs */
@@ -1077,6 +1086,8 @@ body.has-custom-cursor * {
         opacity 180ms ease,
         filter 180ms ease;
     filter: drop-shadow(0 0 4px rgb(var(--color-primary) / 0.7));
+    /* Rotating arcs on hover stay on the compositor instead of repainting. */
+    will-change: transform;
 }
 
 .cursor-ring__arc--tl {
@@ -1093,11 +1104,8 @@ body.has-custom-cursor * {
     clip-path: polygon(52% 0, 100% 0, 100% 100%, 0 100%, 0 52%, 52% 52%);
 }
 
-.cursor-ring.is-hovering {
-    width: 54px;
-    height: 54px;
-    margin-left: -27px;
-    margin-top: -27px;
+.cursor-ring.is-hovering .cursor-ring__inner {
+    transform: scale(1.42);
 }
 
 .cursor-ring.is-hovering .cursor-ring__glow {
@@ -1121,11 +1129,8 @@ body.has-custom-cursor * {
     transform: rotate(-28deg) scale(1.02);
 }
 
-.cursor-ring.is-down {
-    width: 30px;
-    height: 30px;
-    margin-left: -15px;
-    margin-top: -15px;
+.cursor-ring.is-down .cursor-ring__inner {
+    transform: scale(0.79);
 }
 
 .cursor-ring.is-down .cursor-ring__glow {
@@ -1147,6 +1152,7 @@ body.has-custom-cursor * {
 
 @media (prefers-reduced-motion: reduce) {
     .cursor-ring,
+    .cursor-ring__inner,
     .cursor-dot,
     .cursor-dot__center,
     .cursor-ring__glow,

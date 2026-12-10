@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef } from "react"
 
 const easeInOutCubic = (progress) =>
     progress < 0.5
@@ -19,9 +19,6 @@ export default function CountUp({
 }) {
     const { target, suffix } = splitValue(value)
     const ref = useRef(null)
-    const [display, setDisplay] = useState(
-        target === null ? value : `0${suffix}`
-    )
 
     useEffect(() => {
         const node = ref.current
@@ -47,12 +44,15 @@ export default function CountUp({
                     const current = Math.round(
                         easeInOutCubic(progress) * target
                     )
-                    setDisplay(`${current}${suffix}`)
+                    // Paint the number straight into the DOM. Going through
+                    // state re-rendered the stat grid every frame, which
+                    // competed with page animations and the custom cursor.
+                    node.textContent = `${current}${suffix}`
 
                     if (progress < 1) {
                         frame = window.requestAnimationFrame(step)
                     } else {
-                        setDisplay(value)
+                        node.textContent = value
                     }
                 }
 
@@ -78,7 +78,7 @@ export default function CountUp({
 
     return (
         <span ref={ref} className={className}>
-            {display}
+            {target === null ? value : `0${suffix}`}
         </span>
     )
 }
