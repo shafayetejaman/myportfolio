@@ -1,4 +1,4 @@
-import { ExternalLink, FolderGit2, Github, GraduationCap, Server, Wrench } from "lucide-react"
+import { ExternalLink, FolderGit2, FolderSearch, Github, Server, Wrench } from "lucide-react"
 import { projects } from "../data/projects"
 import { getToolIcon } from "./TechIcons"
 import Reveal from "./ui/Reveal"
@@ -11,7 +11,7 @@ const icons = {
 }
 
 const projectIcons = {
-    "OnlineTeacher.com": GraduationCap,
+    "File Finder": FolderSearch,
     "HTTP Server From Scratch": Server,
 }
 

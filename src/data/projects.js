@@ -1,19 +1,14 @@
 export const projects = [
     {
-        title: "OnlineTeacher.com",
+        title: "File Finder",
         description:
-            "A platform where students browse and apply for home tutors and teachers register. Includes session-based login, email-link activation, request validation and teacher search filters.",
-        tech: ["Django", "JavaScript", "Bootstrap", "Netlify", "Render"],
+            "A fuzzy file finder overlay for the Omarchy shell with live previews of text, images, pdfs and videos, type filter tabs, inline fd flags and an event driven cached index. Uses fd, fzf cli tool with LRU caching and scoring filters.",
+        tech: ["Qt", "JavaScript", "fd", "fzf", "Linux"],
         links: [
-            {
-                label: "Live demo",
-                icon: "external",
-                href: "https://online-teacher-com.netlify.app",
-            },
             {
                 label: "GitHub repo",
                 icon: "github",
-                href: "https://github.com/shafayetejaman/OnlineTeacher.com",
+                href: "https://github.com/shafayetejaman/shafayet.finder",
             },
         ],
     },

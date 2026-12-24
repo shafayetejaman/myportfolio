@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { cancelScrollSpeed } from "../utils/useScrollSpeed.js"
 
 const sections = [
     { id: "about", label: "About" },
@@ -91,6 +92,7 @@ export default function ScrollIndicator() {
     const handleClick = (id) => {
         const element = document.getElementById(id)
         if (!element) return
+        cancelScrollSpeed()
         element.scrollIntoView({ behavior: "smooth", block: "start" })
     }
 
