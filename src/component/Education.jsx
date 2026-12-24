@@ -83,7 +83,7 @@ export default function Education() {
                     </div>
 
                     <ul className="mt-5">
-                        {learning.items.map((item) => {
+                        {learning.items.map((item, index) => {
                             const Icon = item.link
                                 ? icons[item.link.icon]
                                 : null
@@ -91,7 +91,10 @@ export default function Education() {
                             return (
                                 <li
                                     key={item.title}
-                                    className="border-b border-border/40 py-4 first:pt-0 last:border-none last:pb-0"
+                                    className="learning-item border-b border-border/40 py-4 first:pt-0 last:border-none last:pb-0"
+                                    style={{
+                                        "--item-delay": `${160 + index * 140}ms`,
+                                    }}
                                 >
                                     <p className="text-sm font-medium text-natural">
                                         {item.title}

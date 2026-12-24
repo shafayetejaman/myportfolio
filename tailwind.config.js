@@ -21,6 +21,8 @@ export default {
             backgroundImage: {
                 "hero-glow":
                     "radial-gradient(circle at 50% 40%, rgb(var(--glow-1) / 0.34) 0%, rgb(var(--glow-2) / 0.22) 14%, rgb(var(--glow-3) / 0.13) 30%, rgb(var(--glow-3) / 0.06) 48%, rgb(var(--glow-3) / 0.02) 64%, transparent 82%)",
+                "orbit-glow":
+                    "radial-gradient(circle closest-side at 50% 45%, rgb(var(--glow-1) / 0.14) 0%, rgb(var(--glow-2) / 0.09) 28%, rgb(var(--glow-3) / 0.045) 55%, rgb(var(--glow-3) / 0.012) 78%, transparent 100%)",
                 "name-gradient":
                     "linear-gradient(100deg, rgb(var(--name-1)) 0%, rgb(var(--name-2)) 28%, rgb(var(--name-3)) 60%, rgb(var(--name-4)) 100%)",
                 "card-gradient":

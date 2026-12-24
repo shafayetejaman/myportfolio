@@ -401,6 +401,23 @@ header.navbar-alert .navbar-menu {
         scale: 1;
     }
 
+    /* Entries in the "Courses & community" card cascade in once the card
+       unlocks after the power cable from the Education card finishes. */
+    .learning-item {
+        opacity: 0;
+        translate: -12px 12px;
+        transition:
+            opacity 500ms cubic-bezier(0.22, 1, 0.36, 1)
+                var(--item-delay, 0ms),
+            translate 500ms cubic-bezier(0.22, 1, 0.36, 1)
+                var(--item-delay, 0ms);
+    }
+
+    .reveal.is-visible .learning-item {
+        opacity: 1;
+        translate: 0 0;
+    }
+
     /* Character-by-character text used by the Experience and Projects
        descriptions. Untyped characters stay in the layout but are
        transparent, so the paragraph reserves its final height and never
@@ -633,14 +650,17 @@ header.navbar-alert .navbar-menu {
 
     /* Keep the -50%/-50% centering in the keyframes: the animated `transform`
        replaces the one set by Tailwind's translate utilities, so omitting it
-       pushed the glow off-centre (towards the bottom-right). */
+       pushed the glow off-centre (towards the bottom-right).
+       `bg-orbit-glow` fades to transparent at the circle edge and stays much
+       softer than `bg-hero-glow`, so the halo blends into the hero ambient
+       instead of painting a brighter disc behind the globe. */
     @keyframes orbit-glow-in {
         from {
             opacity: 0;
             transform: translate(-50%, -50%) scale(0.85);
         }
         to {
-            opacity: 0.72;
+            opacity: 0.6;
             transform: translate(-50%, -50%) scale(1);
         }
     }
@@ -651,7 +671,7 @@ header.navbar-alert .navbar-menu {
             transform: translate(-50%, -50%) scale(0.9);
         }
         to {
-            opacity: 1;
+            opacity: 0.75;
             transform: translate(-50%, -50%) scale(1);
         }
     }
@@ -943,7 +963,8 @@ header.navbar-alert .navbar-menu {
     }
 
     .orbit-glow {
-        opacity: 0.72;
+        opacity: 0.6;
+        transform: translate(-50%, -50%);
     }
 
     .orbit-core {
@@ -964,6 +985,12 @@ header.navbar-alert .navbar-menu {
         transform: none;
         transition: none;
         will-change: auto;
+    }
+
+    .learning-item {
+        opacity: 1;
+        translate: none;
+        transition: none;
     }
 
     .skill-pill {

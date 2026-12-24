@@ -31,10 +31,11 @@ function parseRatios(value) {
 // marked with `data-cable-anchor`. Anchors sit on each card's right edge; the
 // value is one or more vertical positions (0–1) on that edge. Adjacent cards
 // are joined by a separate cable, and the middle card exposes one anchor per
-// cable so the two cables meet it as independent connections. Desktop only.
+// cable so the two cables meet it as independent connections.
 //
 // The cables also sequence the cards: the first card reveals, then its cable
-// draws, then the next card is released, and so on.
+// draws, then the next card is released, and so on — at every screen size,
+// so cards never fall back to plain scroll-triggered reveals.
 export default function PowerCable({ children, className = "" }) {
     const rootRef = useRef(null)
     const [geometry, setGeometry] = useState(null)
@@ -42,10 +43,7 @@ export default function PowerCable({ children, className = "" }) {
     const [shownCount, setShownCount] = useState(0)
     const [enabled, setEnabled] = useState(() => {
         if (typeof window === "undefined") return false
-        return (
-            window.matchMedia("(min-width: 1024px)").matches &&
-            !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        )
+        return !window.matchMedia("(prefers-reduced-motion: reduce)").matches
     })
 
     const notifyShown = useCallback((index) => {
@@ -56,24 +54,18 @@ export default function PowerCable({ children, className = "" }) {
         setDrawnCount((count) => (index >= count ? index + 1 : count))
     }, [])
 
-    // Turn the sequence on/off with the viewport and motion preference.
+    // Honor the motion preference; the wire sequence runs at all widths.
     useEffect(() => {
-        const desktop = window.matchMedia("(min-width: 1024px)")
         const reducedMotion = window.matchMedia(
             "(prefers-reduced-motion: reduce)"
         )
 
-        const update = () =>
-            setEnabled(desktop.matches && !reducedMotion.matches)
+        const update = () => setEnabled(!reducedMotion.matches)
 
         update()
-        desktop.addEventListener("change", update)
         reducedMotion.addEventListener("change", update)
 
-        return () => {
-            desktop.removeEventListener("change", update)
-            reducedMotion.removeEventListener("change", update)
-        }
+        return () => reducedMotion.removeEventListener("change", update)
     }, [])
 
     // Pause the infinite cable pulses while the section is off-screen. Their
@@ -152,16 +144,10 @@ export default function PowerCable({ children, className = "" }) {
         const root = rootRef.current
         if (!root) return
 
-        const desktop = window.matchMedia("(min-width: 1024px)")
         let frame
         let disposed = false
 
         const measure = () => {
-            if (!desktop.matches) {
-                setGeometry(null)
-                return
-            }
-
             const cards = Array.from(
                 root.querySelectorAll("[data-cable-anchor]")
             )
@@ -225,7 +211,6 @@ export default function PowerCable({ children, className = "" }) {
         const observer = new ResizeObserver(schedule)
         observer.observe(root)
         window.addEventListener("resize", schedule)
-        desktop.addEventListener("change", schedule)
         document.fonts?.ready.then(schedule)
 
         return () => {
@@ -233,7 +218,6 @@ export default function PowerCable({ children, className = "" }) {
             cancelAnimationFrame(frame)
             observer.disconnect()
             window.removeEventListener("resize", schedule)
-            desktop.removeEventListener("change", schedule)
         }
     }, [])
 
